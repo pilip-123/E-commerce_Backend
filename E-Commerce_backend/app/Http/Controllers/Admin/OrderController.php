@@ -43,14 +43,62 @@ class OrderController extends Controller
             $query->whereDate('created_at', '<=', $request->date_to);
         }
 
-        $filteredQuery = clone $query;
-
         return view('admin.orders.index', [
             'orders' => $query->latest()->paginate(10),
-            'totalOrders' => Order::count(),
-            'pendingCount' => Order::where('status', 'pending')->count(),
-            'revenueTotal' => Order::sum('total_amount'),
+            'orderStats' => $this->orderStats(),
         ]);
+    }
+
+    /**
+     * Headline numbers for the KPI cards: status breakdown, revenue (excluding
+     * cancelled orders) and 6-month order/revenue series for the sparklines.
+     */
+    private function orderStats(): array
+    {
+        $byStatus = Order::selectRaw('status, COUNT(*) as orders, COALESCE(SUM(total_amount), 0) as amount')
+            ->groupBy('status')->get()->keyBy('status');
+        $count = fn (string $s) => (int) ($byStatus[$s]->orders ?? 0);
+        $amount = fn (string $s) => (float) ($byStatus[$s]->amount ?? 0);
+
+        $total = (int) $byStatus->sum('orders');
+        $cancelled = $count('cancelled');
+        $revenue = (float) $byStatus->sum('amount') - $amount('cancelled');
+
+        $months = collect(range(5, 0))->mapWithKeys(fn ($i) => [now()->subMonths($i)->format('Y-m') => ['orders' => 0, 'revenue' => 0.0]])->all();
+        Order::where('created_at', '>=', now()->subMonths(5)->startOfMonth())->get(['created_at', 'total_amount', 'status'])
+            ->each(function ($order) use (&$months) {
+                $key = $order->created_at?->format('Y-m');
+                if ($key && isset($months[$key])) {
+                    $months[$key]['orders']++;
+                    if ($order->status !== 'cancelled') {
+                        $months[$key]['revenue'] += (float) $order->total_amount;
+                    }
+                }
+            });
+
+        $pct = fn (array $series) => count($series) > 1 && $series[count($series) - 2] > 0
+            ? ($series[count($series) - 1] - $series[count($series) - 2]) / $series[count($series) - 2] * 100
+            : null;
+        $monthlyCounts = array_column($months, 'orders');
+        $monthlyRevenue = array_column($months, 'revenue');
+
+        return [
+            'total' => $total,
+            'pending' => $count('pending'),
+            'processing' => $count('processing'),
+            'shipped' => $count('shipped'),
+            'delivered' => $count('delivered'),
+            'cancelled' => $cancelled,
+            'pendingValue' => $amount('pending'),
+            'revenue' => $revenue,
+            'avgOrder' => ($total - $cancelled) > 0 ? $revenue / ($total - $cancelled) : 0,
+            'todayCount' => Order::whereDate('created_at', today())->count(),
+            'oldestPending' => Order::where('status', 'pending')->min('created_at'),
+            'monthlyCounts' => $monthlyCounts,
+            'monthlyRevenue' => $monthlyRevenue,
+            'countChange' => $pct($monthlyCounts),
+            'revenueChange' => $pct($monthlyRevenue),
+        ];
     }
 
     public function update(Request $request, Order $order): RedirectResponse

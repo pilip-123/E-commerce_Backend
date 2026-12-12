@@ -112,20 +112,39 @@ class SupplierController extends Controller
             ->take(10)
             ->get();
 
+        // KPI stats, computed from the already-loaded purchase orders.
+        $pos = $supplier->purchaseOrders;
+        $active = $pos->where('status', '!=', PurchaseOrder::STATUS_CANCELLED);
+        $inTransitStatuses = [PurchaseOrder::STATUS_APPROVED, PurchaseOrder::STATUS_ORDERED, PurchaseOrder::STATUS_PARTIALLY_RECEIVED];
+        $inTransit = $pos->whereIn('status', $inTransitStatuses);
+        $payable = $pos->whereIn('status', [...$inTransitStatuses, PurchaseOrder::STATUS_RECEIVED])
+            ->where('payment_status', '!=', PurchaseOrder::PAYMENT_PAID);
+
+        $months = collect(range(5, 0))->mapWithKeys(fn ($i) => [now()->subMonths($i)->format('Y-m') => 0.0])->all();
+        foreach ($active as $po) {
+            $key = $po->order_date?->format('Y-m');
+            if ($key && isset($months[$key])) {
+                $months[$key] += (float) $po->grand_total;
+            }
+        }
+        $monthlySpend = array_values($months);
+        [$prev, $last] = array_slice($monthlySpend, -2);
+
         $stats = [
-            'totalOrders' => $supplier->purchaseOrders()->count(),
-            'totalAmount' => $supplier->purchaseOrders()
-                ->where('status', '!=', PurchaseOrder::STATUS_CANCELLED)
-                ->sum('grand_total'),
-            'pendingPayments' => $supplier->purchaseOrders()
-                ->whereIn('status', [
-                    PurchaseOrder::STATUS_APPROVED,
-                    PurchaseOrder::STATUS_ORDERED,
-                    PurchaseOrder::STATUS_PARTIALLY_RECEIVED,
-                    PurchaseOrder::STATUS_RECEIVED,
-                ])
-                ->where('payment_status', '!=', PurchaseOrder::PAYMENT_PAID)
-                ->sum('grand_total'),
+            'totalOrders' => $pos->count(),
+            'received' => $pos->where('status', PurchaseOrder::STATUS_RECEIVED)->count(),
+            'inTransit' => $inTransit->count(),
+            'pending' => $pos->whereIn('status', [PurchaseOrder::STATUS_DRAFT, PurchaseOrder::STATUS_PENDING])->count(),
+            'cancelled' => $pos->where('status', PurchaseOrder::STATUS_CANCELLED)->count(),
+            'overdue' => $inTransit->filter(fn ($po) => $po->expected_delivery_date && $po->expected_delivery_date->lt(today()))->count(),
+            'lastOrderDate' => $pos->max('order_date'),
+            'totalAmount' => (float) $active->sum('grand_total'),
+            'avgOrder' => $active->count() ? (float) $active->avg('grand_total') : 0,
+            'monthlySpend' => $monthlySpend,
+            'spendChange' => $prev > 0 ? ($last - $prev) / $prev * 100 : null,
+            'pendingPayments' => (float) $payable->sum('grand_total'),
+            'unpaidCount' => $payable->count(),
+            'partialCount' => $payable->where('payment_status', PurchaseOrder::PAYMENT_PARTIAL)->count(),
         ];
 
         $returnedProducts = $supplier->purchaseReturns()

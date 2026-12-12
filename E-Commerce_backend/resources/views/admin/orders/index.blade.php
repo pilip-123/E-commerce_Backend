@@ -5,50 +5,55 @@
 @section('content')
 <div class="container-fluid p-0">
 
-    {{-- Header with stats --}}
-
+    {{-- KPI cards --}}
+    @php
+        $os = $orderStats;
+        $share = fn ($n) => $os['total'] > 0 ? $n / $os['total'] * 100 : 0;
+        $active = $os['pending'] + $os['processing'] + $os['shipped'];
+        $deliveryRate = ($os['total'] - $os['cancelled']) > 0 ? $os['delivered'] / ($os['total'] - $os['cancelled']) * 100 : 0;
+        $pendingAge = $os['oldestPending'] ? \Illuminate\Support\Carbon::parse($os['oldestPending'])->diffForHumans(null, true) : null;
+        $segments = [
+            ['delivered', '#10b981', __('Delivered')],
+            ['shipped', '#3b82f6', __('Shipped')],
+            ['processing', '#06b6d4', __('Processing')],
+            ['pending', '#f59e0b', __('Pending')],
+            ['cancelled', '#ef4444', __('Cancelled')],
+        ];
+    @endphp
     <div class="row g-3 mb-4">
-        <div class="col-sm-4">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-success-subtle flex-shrink-0"
-                         style="width: 48px; height: 48px;">
-                        <i class="bi bi-receipt text-success fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Total Orders') }}</p>
-                        <h5 class="fw-bold mb-0">{{ $totalOrders }}</h5>
-                    </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="violet" icon="bi-receipt" :label="__('Total Orders')" :value="number_format($os['total'])"
+                :trend="$os['countChange']" :trend-title="__('Orders this month vs last month')" :spark="$os['monthlyCounts']">
+                {{ $os['todayCount'] }} {{ __('today') }} · {{ $active }} {{ __('in progress') }}
+                <div class="app-kpi-meter" role="img" aria-label="{{ __('Orders by status') }}">
+                    @foreach ($segments as [$key, $color, $name])
+                        @if ($os[$key])<span style="width:{{ $share($os[$key]) }}%;background:{{ $color }}" title="{{ $name }}: {{ $os[$key] }}"></span>@endif
+                    @endforeach
                 </div>
-            </div>
+            </x-admin.kpi>
         </div>
-        <div class="col-sm-4">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-warning-subtle flex-shrink-0"
-                         style="width: 48px; height: 48px;">
-                        <i class="bi bi-clock text-warning fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Pending') }}</p>
-                        <h5 class="fw-bold mb-0">{{ $pendingCount }}</h5>
-                    </div>
-                </div>
-            </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="amber" icon="bi-hourglass-split" :label="__('Pending')" :value="number_format($os['pending'])"
+                :href="route('admin.orders.index', ['status' => 'pending'])"
+                :chip="$os['pending'] ? __('Needs action') : __('All clear')" :chip-tone="$os['pending'] ? 'warn' : 'good'"
+                :chip-icon="$os['pending'] ? 'bi-bell' : 'bi-check2-circle'" :chip-title="__('Orders waiting to be processed')"
+                :caption="$os['pending'] ? '$' . number_format($os['pendingValue'], 2) . ' ' . __('waiting') . ($pendingAge ? ' · ' . __('oldest') . ' ' . $pendingAge : '') : __('No orders waiting for you')"
+                :meter="$share($os['pending'])" />
         </div>
-        <div class="col-sm-4">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-info-subtle flex-shrink-0"
-                         style="width: 48px; height: 48px;">
-                        <i class="bi bi-currency-dollar text-info fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Revenue') }}</p>
-                        <h5 class="fw-bold mb-0">${{ number_format($revenueTotal, 2) }}</h5>
-                    </div>
-                </div>
-            </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="green" icon="bi-cash-stack" :label="__('Revenue')" :value="'$' . number_format($os['revenue'], 2)"
+                :trend="$os['revenueChange']" :trend-title="__('Revenue this month vs last month')" :spark="$os['monthlyRevenue']"
+                :caption="__('Avg. order') . ' $' . number_format($os['avgOrder'], 2) . ' · ' . __('excl. cancelled')" />
+        </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="teal" icon="bi-truck" :label="__('Delivered')" :value="number_format($os['delivered'])"
+                :href="route('admin.orders.index', ['status' => 'delivered'])"
+                :chip="$os['cancelled'] ? $os['cancelled'] . ' ' . __('cancelled') : number_format($deliveryRate) . '%'"
+                :chip-tone="$os['cancelled'] && $share($os['cancelled']) >= 15 ? 'bad' : ($os['cancelled'] ? 'warn' : 'good')"
+                :chip-icon="$os['cancelled'] ? 'bi-x-circle' : 'bi-check2-circle'"
+                :chip-title="$os['cancelled'] ? __('Cancellation rate') . ': ' . number_format($share($os['cancelled']), 1) . '%' : __('Delivery rate')"
+                :caption="number_format($deliveryRate) . '% ' . __('delivery rate') . ' · ' . $os['shipped'] . ' ' . __('on the way')"
+                :meter="$deliveryRate" />
         </div>
     </div>
 

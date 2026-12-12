@@ -5,13 +5,22 @@ namespace App\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class SaveController extends Controller
 {
     /** Fixed exchange rate used to show tracker amounts in the chosen currency. */
     public const KHR_PER_USD = 4100;
+
+    /** Note photo/video uploads: allowed extensions and size limits (KB). */
+    private const IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    private const VIDEO_TYPES = ['mp4', 'webm', 'mov'];
+    private const IMAGE_MAX_KB = 10 * 1024;
+    private const VIDEO_MAX_KB = 50 * 1024;
 
     /** Show the signed-in user's saving tracker and load its database state. */
     public function saving(): View
@@ -79,10 +88,20 @@ class SaveController extends Controller
             'data.notes.*.content' => ['nullable', 'string', 'max:100000'],
             'data.notes.*.savedAt' => ['required', 'date'],
             'data.notes.*.updatedAt' => ['nullable', 'date'],
+            'data.notes.*.media' => ['nullable', 'array', 'max:20'],
+            'data.notes.*.media.*.file' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9]+\.[A-Za-z0-9]+$/'],
+            'data.notes.*.media.*.type' => ['required', 'in:image,video'],
+            'data.notes.*.media.*.name' => ['nullable', 'string', 'max:255'],
+            'data.notes.*.media.*.size' => ['nullable', 'integer', 'min:0'],
             'data.notes.*.revisions' => ['nullable', 'array', 'max:1000'],
             'data.notes.*.revisions.*.title' => ['required', 'string', 'max:100'],
             'data.notes.*.revisions.*.content' => ['nullable', 'string', 'max:100000'],
             'data.notes.*.revisions.*.savedAt' => ['required', 'date'],
+            'data.notes.*.revisions.*.media' => ['nullable', 'array', 'max:20'],
+            'data.notes.*.revisions.*.media.*.file' => ['required', 'string', 'max:100', 'regex:/^[A-Za-z0-9]+\.[A-Za-z0-9]+$/'],
+            'data.notes.*.revisions.*.media.*.type' => ['required', 'in:image,video'],
+            'data.notes.*.revisions.*.media.*.name' => ['nullable', 'string', 'max:255'],
+            'data.notes.*.revisions.*.media.*.size' => ['nullable', 'integer', 'min:0'],
             'data.currency' => ['required', 'in:USD,KHR'],
             'data.amountBase' => ['nullable', 'in:USD'],
         ]);
@@ -150,6 +169,83 @@ class SaveController extends Controller
             }
         });
 
+        $this->pruneNoteMedia($request->user()->id, $validated['data']['notes']);
+
         return response()->json(['saved' => true]);
+    }
+
+    /** Store one photo or video for a note in the signed-in user's private folder. */
+    public function uploadNoteMedia(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:' . implode(',', [...self::IMAGE_TYPES, ...self::VIDEO_TYPES])],
+        ], [
+            'file.uploaded' => 'The server refused this file — it is larger than the PHP upload limit (' . ini_get('upload_max_filesize') . ').',
+            'file.mimes' => 'Only photos (JPG, PNG, GIF, WebP) and videos (MP4, WebM, MOV) can be added.',
+        ]);
+
+        $file = $request->file('file');
+        $extension = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension());
+        $extension = $extension === 'qt' ? 'mov' : $extension;
+        $type = in_array($extension, self::VIDEO_TYPES, true) ? 'video' : 'image';
+        $maxKb = $type === 'video' ? self::VIDEO_MAX_KB : self::IMAGE_MAX_KB;
+
+        if (! in_array($extension, [...self::IMAGE_TYPES, ...self::VIDEO_TYPES], true)) {
+            throw ValidationException::withMessages(['file' => 'Only photos (JPG, PNG, GIF, WebP) and videos (MP4, WebM, MOV) can be added.']);
+        }
+        if ($file->getSize() > $maxKb * 1024) {
+            throw ValidationException::withMessages(['file' => ucfirst($type) . 's can be up to ' . ($maxKb / 1024) . ' MB.']);
+        }
+
+        $name = Str::random(40) . '.' . $extension;
+        $file->storeAs($this->noteMediaDir($request->user()->id), $name, 'local');
+
+        return response()->json([
+            'file' => $name,
+            'type' => $type,
+            'name' => Str::limit($file->getClientOriginalName(), 250, ''),
+            'size' => $file->getSize(),
+            'url' => route('admin.saving.notes.media.show', $name),
+        ], 201);
+    }
+
+    /** Stream a note photo/video, only to the user who uploaded it (supports video seeking). */
+    public function showNoteMedia(Request $request, string $file): BinaryFileResponse
+    {
+        $path = $this->noteMediaDir($request->user()->id) . '/' . basename($file);
+        abort_unless(Storage::disk('local')->exists($path), 404);
+
+        return response()->file(Storage::disk('local')->path($path), [
+            'Cache-Control' => 'private, max-age=604800',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    private function noteMediaDir(int $userId): string
+    {
+        return 'saving-notes/' . $userId;
+    }
+
+    /**
+     * Delete uploaded files that no note (or earlier version) uses any more.
+     * Files younger than a day are kept so an unsaved draft does not lose its uploads.
+     */
+    private function pruneNoteMedia(int $userId, array $notes): void
+    {
+        $used = [];
+        foreach ($notes as $note) {
+            foreach ([$note, ...($note['revisions'] ?? [])] as $version) {
+                foreach ($version['media'] ?? [] as $media) {
+                    $used[$media['file']] = true;
+                }
+            }
+        }
+
+        $disk = Storage::disk('local');
+        foreach ($disk->files($this->noteMediaDir($userId)) as $path) {
+            if (! isset($used[basename($path)]) && $disk->lastModified($path) < now()->subDay()->getTimestamp()) {
+                $disk->delete($path);
+            }
+        }
     }
 }

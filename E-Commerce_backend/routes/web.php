@@ -146,6 +146,13 @@ Route::prefix('admin')
         Route::put('saving/state', [SaveController::class, 'saveState'])
             ->middleware('permission:saving.view')
             ->name('saving.state');
+        Route::post('saving/notes/media', [SaveController::class, 'uploadNoteMedia'])
+            ->middleware('permission:saving.view')
+            ->name('saving.notes.media.store');
+        Route::get('saving/notes/media/{file}', [SaveController::class, 'showNoteMedia'])
+            ->middleware('permission:saving.view')
+            ->where('file', '[A-Za-z0-9]+\.[A-Za-z0-9]+')
+            ->name('saving.notes.media.show');
 
         Route::get('permissions', [AdminPageController::class, 'permissions'])->name('permissions')
             ->middleware(AdminMiddleware::class);

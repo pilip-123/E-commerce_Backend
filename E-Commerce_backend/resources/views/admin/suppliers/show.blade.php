@@ -32,59 +32,58 @@
         </div>
     </div>
 
-    {{-- Stats --}}
+    {{-- KPI cards --}}
+    @php
+        $st = $stats;
+        $share = fn ($n) => $st['totalOrders'] > 0 ? $n / $st['totalOrders'] * 100 : 0;
+        $other = max(0, $st['totalOrders'] - $st['received'] - $st['inTransit'] - $st['pending'] - $st['cancelled']);
+        $returnedValue = (float) $returnedProducts->sum('amount');
+        $returnedQty = (int) $returnedProducts->sum('quantity');
+        $returnRate = $st['totalAmount'] > 0 ? $returnedValue / $st['totalAmount'] * 100 : 0;
+        $paidShare = $st['totalAmount'] > 0 ? max(0, 100 - $st['pendingPayments'] / $st['totalAmount'] * 100) : 100;
+        $segments = [
+            [$st['received'], '#10b981', __('Received')],
+            [$st['inTransit'], '#3b82f6', __('In transit')],
+            [$st['pending'], '#f59e0b', __('Draft / pending')],
+            [$other, '#94a3b8', __('Other')],
+            [$st['cancelled'], '#ef4444', __('Cancelled')],
+        ];
+    @endphp
     <div class="row g-3 mb-4">
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-info-subtle flex-shrink-0" style="width: 44px; height: 44px;">
-                        <i class="bi bi-receipt text-info fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Total Purchase Orders') }}</p>
-                        <h5 class="fw-bold mb-0">{{ $stats['totalOrders'] }}</h5>
-                    </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="violet" icon="bi-receipt" :label="__('Total Purchase Orders')" :value="number_format($st['totalOrders'])"
+                :href="route('admin.purchases.index', ['supplier_id' => $supplier->id])"
+                :chip="$st['overdue'] ? $st['overdue'] . ' ' . __('overdue') : ($st['inTransit'] ? $st['inTransit'] . ' ' . __('on the way') : null)"
+                :chip-tone="$st['overdue'] ? 'bad' : ''" :chip-icon="$st['overdue'] ? 'bi-alarm' : 'bi-truck'"
+                :chip-title="$st['overdue'] ? __('Orders past their expected delivery date') : __('Approved, ordered or partially received')">
+                {{ $st['lastOrderDate'] ? __('Last order') . ' ' . \Illuminate\Support\Carbon::parse($st['lastOrderDate'])->diffForHumans() : __('No orders yet') }}
+                <div class="app-kpi-meter" role="img" aria-label="{{ __('Purchase orders by status') }}">
+                    @foreach ($segments as [$n, $color, $name])
+                        @if ($n)<span style="width:{{ $share($n) }}%;background:{{ $color }}" title="{{ $name }}: {{ $n }}"></span>@endif
+                    @endforeach
                 </div>
-            </div>
+            </x-admin.kpi>
         </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-success-subtle flex-shrink-0" style="width: 44px; height: 44px;">
-                        <i class="bi bi-cash-stack text-success fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Total Purchase Amount') }}</p>
-                        <h5 class="fw-bold mb-0">${{ number_format($stats['totalAmount'], 2) }}</h5>
-                    </div>
-                </div>
-            </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="green" icon="bi-cash-stack" :label="__('Total Purchase Amount')" :value="'$' . number_format($st['totalAmount'], 2)"
+                :trend="$st['spendChange']" :trend-title="__('Spend this month vs last month')" :spark="$st['monthlySpend']"
+                :caption="__('Avg. order') . ' $' . number_format($st['avgOrder'], 2) . ' · ' . __('excl. cancelled')" />
         </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-warning-subtle flex-shrink-0" style="width: 44px; height: 44px;">
-                        <i class="bi bi-hourglass-split text-warning fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Pending Payments') }}</p>
-                        <h5 class="fw-bold mb-0">${{ number_format($stats['pendingPayments'], 2) }}</h5>
-                    </div>
-                </div>
-            </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="amber" icon="bi-wallet2" :label="__('Pending Payments')" :value="'$' . number_format($st['pendingPayments'], 2)"
+                :href="route('admin.purchases.index', ['supplier_id' => $supplier->id])"
+                :chip="$st['unpaidCount'] ? $st['unpaidCount'] . ' ' . __('unpaid') : __('All paid')"
+                :chip-tone="$st['unpaidCount'] ? 'warn' : 'good'" :chip-icon="$st['unpaidCount'] ? 'bi-exclamation-circle' : 'bi-check2-circle'"
+                :chip-title="__('Orders not fully paid yet')"
+                :caption="number_format($paidShare) . '% ' . __('of spend paid') . ($st['partialCount'] ? ' · ' . $st['partialCount'] . ' ' . __('partly paid') : '')"
+                :meter="$paidShare" />
         </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
-                    <div class="d-flex align-items-center justify-content-center rounded-3 bg-danger-subtle flex-shrink-0" style="width: 44px; height: 44px;">
-                        <i class="bi bi-arrow-return-left text-danger fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-0">{{ __('Returned Products') }}</p>
-                        <h5 class="fw-bold mb-0">{{ $returnedProducts->count() }}</h5>
-                    </div>
-                </div>
-            </div>
+        <div class="col-6 col-xl-3">
+            <x-admin.kpi color="red" icon="bi-arrow-return-left" :label="__('Returned Products')" :value="number_format($returnedProducts->count())"
+                :chip="number_format($returnRate, 1) . '%'" :chip-tone="$returnRate >= 10 ? 'bad' : ($returnRate > 0 ? 'warn' : 'good')"
+                :chip-icon="$returnRate > 0 ? 'bi-arrow-counterclockwise' : 'bi-shield-check'" :chip-title="__('Returned value as a share of purchases')"
+                :caption="$returnedQty ? number_format($returnedQty) . ' ' . __('units') . ' · $' . number_format($returnedValue, 2) . ' ' . __('returned') : __('No returns — reliable supplier')"
+                :meter="min(100, $returnRate)" />
         </div>
     </div>
 

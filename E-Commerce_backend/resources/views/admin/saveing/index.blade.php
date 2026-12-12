@@ -209,6 +209,26 @@
     .saving-app .journal-item:hover { border-color:var(--admin-primary); }
     .saving-app .journal-preview { max-height:2.8em; overflow:hidden; overflow-wrap:anywhere; line-height:1.4; }
     .saving-app .journal-preview p, .saving-app .journal-preview div, .saving-app .journal-preview blockquote { display:inline; margin:0; }
+    .saving-app .note-media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; }
+    .saving-app .note-media-grid:empty { display:none; }
+    .saving-app .note-media { position:relative; aspect-ratio:1; overflow:hidden; border:1px solid var(--admin-border); border-radius:12px; background:var(--card-muted-bg); }
+    .saving-app .note-media img, .saving-app .note-media video { width:100%; height:100%; object-fit:cover; display:block; }
+    .saving-app .note-media-remove { position:absolute; top:5px; right:5px; width:24px; height:24px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:rgba(15,23,42,.7); color:#fff; font-size:12px; }
+    .saving-app .note-media-remove:hover { background:#dc2626; }
+    .saving-app .note-media-tag { position:absolute; left:5px; bottom:5px; padding:1px 6px; border-radius:99px; background:rgba(15,23,42,.7); color:#fff; font-size:.65rem; pointer-events:none; }
+    .saving-app .note-media.is-uploading { display:grid; place-items:center; color:var(--admin-text-muted); font-size:.7rem; text-align:center; padding:6px; }
+    .saving-app .note-media.is-uploading img { position:absolute; inset:0; opacity:.35; }
+    .saving-app .note-media.is-uploading .spinner-border { position:relative; }
+    .saving-app .note-media-view { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-top:12px; }
+    .saving-app .note-media-view .note-media { aspect-ratio:4/3; }
+    .saving-app .note-media-view .note-media.is-video { grid-column:1/-1; aspect-ratio:16/9; background:#000; }
+    .saving-app .note-media-view .note-media.is-video video { object-fit:contain; }
+    .saving-app .note-media-view a.note-media img { transition:transform .25s ease; }
+    .saving-app .note-media-view a.note-media:hover img { transform:scale(1.05); }
+    .saving-app .journal-thumbs { display:flex; gap:4px; margin-top:8px; }
+    .saving-app .journal-thumbs span { position:relative; width:38px; height:38px; overflow:hidden; flex:none; display:grid; place-items:center; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-surface); color:var(--admin-text-muted); font-size:.7rem; font-weight:700; }
+    .saving-app .journal-thumbs img { width:100%; height:100%; object-fit:cover; }
+    .saving-app #journalEditor.is-dragover { border-color:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,.2); }
     .saving-app .note-delete-overlay { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:18px; background:rgba(15,23,42,.58); backdrop-filter:blur(5px); }
     .saving-app .note-delete-overlay.d-none { display:none; }
     .saving-app .note-delete-card { width:min(100%,340px); padding:22px 24px 20px; border:1px solid var(--admin-border); border-radius:18px; background:var(--admin-surface); color:var(--admin-text); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.24); animation:note-dialog-in .18s ease-out; }
@@ -438,16 +458,18 @@
     </div>
     <div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalTitle" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content" style="background:var(--admin-surface);color:var(--admin-text);border-color:var(--admin-border);border-radius:20px">
-            <div class="modal-header border-bottom" style="border-color:var(--admin-border)!important"><div><h2 class="modal-title h5 fw-bold" id="notesModalTitle"><i class="bi bi-journal-richtext me-2 text-success"></i>Money notes</h2><small class="muted">Write reminders, ideas, or reflections. Each save stays in your note history.</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-header border-bottom" style="border-color:var(--admin-border)!important"><div><h2 class="modal-title h5 fw-bold" id="notesModalTitle"><i class="bi bi-journal-richtext me-2 text-success"></i>My notes</h2><small class="muted">Every things happen from one day so please do harder to get one day!</small></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
             <div class="modal-body"><div class="row g-4">
                 <div class="col-lg-7"><label for="journalTitle" class="form-label small fw-semibold">Note title</label><input id="journalTitle" class="form-control mb-3" maxlength="100" placeholder="Monthly saving">
                     <div class="d-flex flex-wrap align-items-center gap-1 p-2 border rounded-top" style="border-color:var(--admin-border)!important;background:var(--card-muted-bg)">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-format="bold" title="Bold"><i class="bi bi-type-bold"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="italic" title="Italic"><i class="bi bi-type-italic"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="underline" title="Underline"><i class="bi bi-type-underline"></i></button><span class="vr mx-1"></span><label for="journalTextColor" class="small muted mb-0">Text color</label><input type="color" id="journalTextColor" class="form-control form-control-color" value="#15803d" title="Choose text color" aria-label="Choose text color" style="width:34px;height:32px;padding:3px"><button type="button" class="btn btn-sm btn-outline-secondary" id="applyJournalColor" title="Apply text color"><i class="bi bi-palette"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertUnorderedList" title="Bulleted list"><i class="bi bi-list-ul"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="formatBlock" data-format-value="blockquote" title="Quote"><i class="bi bi-quote"></i></button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-format="bold" title="Bold"><i class="bi bi-type-bold"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="italic" title="Italic"><i class="bi bi-type-italic"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="underline" title="Underline"><i class="bi bi-type-underline"></i></button><span class="vr mx-1"></span><label for="journalTextColor" class="small muted mb-0">Text color</label><input type="color" id="journalTextColor" class="form-control form-control-color" value="#15803d" title="Choose text color" aria-label="Choose text color" style="width:34px;height:32px;padding:3px"><button type="button" class="btn btn-sm btn-outline-secondary" id="applyJournalColor" title="Apply text color"><i class="bi bi-palette"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertUnorderedList" title="Bulleted list"><i class="bi bi-list-ul"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="formatBlock" data-format-value="blockquote" title="Quote"><i class="bi bi-quote"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-success" id="addJournalMedia" title="Add photos or videos"><i class="bi bi-images me-1"></i>Photo / video</button><input type="file" id="journalMediaInput" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple>
                     </div>
                     <div id="journalEditor" class="form-control rounded-top-0" contenteditable="true" role="textbox" aria-label="Write your note" aria-multiline="true" data-placeholder="Write your note here…" style="min-height:230px;overflow-y:auto"></div>
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"><small class="muted">Every things happen from one day so please do harder to get one day!</small><button type="button" class="btn btn-success" id="saveJournalNote"><i class="bi bi-bookmark-check me-1"></i>Save to history</button></div>
+                    <div id="journalMediaTray" class="note-media-grid mt-2" aria-label="Attached photos and videos"></div>
+                    <div id="journalMediaError" class="small text-danger mt-1 d-none" role="alert"></div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"><small><div class="small muted mt-1"><i class="bi bi-paperclip me-1"></i>Add photos (up to 10 MB) or videos (up to 50 MB)</div></small><button type="button" class="btn btn-success" id="saveJournalNote"><i class="bi bi-bookmark-check me-1"></i>Save to history</button></div>
                 </div>
-                <div class="col-lg-5"><div class="d-flex justify-content-between align-items-center mb-2"><div><h3 class="h6 fw-bold mb-0">Note history</h3><small class="muted">Every things will reminder !</small></div><span class="badge rounded-pill text-bg-light" id="journalCount">0 saved</span></div><div id="journalHistory" class="d-flex flex-column gap-2"></div><div id="journalViewer" class="journal-item mt-3 d-none"><div class="d-flex justify-content-between align-items-start gap-2"><div><h4 class="h6 fw-bold mb-1" id="journalViewTitle"></h4><small class="muted" id="journalViewDate"></small></div><button type="button" class="btn-close" id="closeJournalViewer" aria-label="Close note preview"></button></div><div class="border-top mt-3 pt-3" style="border-color:var(--admin-border)!important" id="journalViewContent"></div><div id="journalRevisions" class="small mt-3"></div></div></div>
+                <div class="col-lg-5"><div class="d-flex justify-content-between align-items-center mb-2"><div><h3 class="h6 fw-bold mb-0">Note history</h3><small class="muted">Every things will reminder !</small></div><span class="badge rounded-pill text-bg-light" id="journalCount">0 saved</span></div><div id="journalHistory" class="d-flex flex-column gap-2"></div><div id="journalViewer" class="journal-item mt-3 d-none"><div class="d-flex justify-content-between align-items-start gap-2"><div><h4 class="h6 fw-bold mb-1" id="journalViewTitle"></h4><small class="muted" id="journalViewDate"></small></div><button type="button" class="btn-close" id="closeJournalViewer" aria-label="Close note preview"></button></div><div class="border-top mt-3 pt-3" style="border-color:var(--admin-border)!important" id="journalViewContent"></div><div id="journalViewMedia" class="note-media-view"></div><div id="journalRevisions" class="small mt-3"></div></div></div>
             </div></div>
         </div></div>
     </div>
@@ -508,6 +530,9 @@
     const LEGACY_KEY = 'personal_saving_tracker_v1_{{ auth()->id() }}';
     const DATABASE_STATE = @json($trackerState);
     const SAVE_URL = @json(route('admin.saving.state'));
+    const MEDIA_UPLOAD_URL = @json(route('admin.saving.notes.media.store'));
+    const MEDIA_URL = @json(route('admin.saving.notes.media.show', 'MEDIAFILEX.x'));
+    const MEDIA_LIMITS = { image: 10 * 1024 * 1024, video: 50 * 1024 * 1024 };
     const CSRF_TOKEN = @json(csrf_token());
     const initial = { entries: [], plans: [], monthlyTargets: {}, yearlyTargets: {}, notes: [], currency: 'USD' };
     const legacyState = loadLegacyState();
@@ -541,6 +566,8 @@
     let chartPeriod = 7;
     let editingNoteId = null;
     let editingJournalId = null;
+    let draftMedia = [];      // photos/videos attached to the note being written
+    let mediaUploads = 0;     // uploads still in progress
     let pendingNoteDeleteId = null;
     let deleteNoteTrigger = null;
     let saveTimer = null;
@@ -663,7 +690,11 @@
         const savedAt = revision?.savedAt || note.updatedAt || note.savedAt;
         $('journalViewTitle').textContent = title;
         $('journalViewDate').textContent = `${revisionIndex === null ? 'Saved' : 'Earlier version'} · ${new Date(savedAt).toLocaleString(undefined, { dateStyle:'medium', timeStyle:'short' })}`;
-        $('journalViewContent').innerHTML = cleanRichHtml(content) || '<span class="muted">This note has no text.</span>';
+        const media = revision ? (revision.media || []) : (note.media || []);
+        $('journalViewContent').innerHTML = cleanRichHtml(content) || (media.length ? '' : '<span class="muted">This note has no text.</span>');
+        $('journalViewMedia').innerHTML = media.map(item => item.type === 'video'
+            ? `<div class="note-media is-video"><video src="${safe(mediaUrl(item.file))}" controls preload="metadata" playsinline></video></div>`
+            : `<a class="note-media" href="${safe(mediaUrl(item.file))}" target="_blank" rel="noopener" title="${safe(item.name || 'Open photo')}"><img src="${safe(mediaUrl(item.file))}" alt="${safe(item.name || 'Note photo')}" loading="lazy"></a>`).join('');
         const revisions = Array.isArray(note.revisions) ? note.revisions : [];
         $('journalRevisions').innerHTML = revisions.length ? `<div class="fw-semibold mb-1">Earlier versions</div><div class="d-flex flex-wrap gap-1">${revisions.map((item, index) => `<button type="button" class="btn btn-sm btn-outline-secondary" data-view-revision="${index}" data-revision-note="${safe(note.id)}">${safe(new Date(item.savedAt).toLocaleDateString())}</button>`).join('')}<button type="button" class="btn btn-sm btn-outline-success" data-view-revision="current" data-revision-note="${safe(note.id)}">Current</button></div>` : '';
         $('journalViewer').classList.remove('d-none');
@@ -674,7 +705,7 @@
         $('journalHistory').innerHTML = notes.length ? notes.map(note => {
             const preview = cleanRichHtml(note.content || '').trim();
             const date = new Date(note.updatedAt || note.savedAt).toLocaleString(undefined, { dateStyle:'medium', timeStyle:'short' });
-            return `<div class="journal-item"><div class="d-flex justify-content-between align-items-start gap-2"><div class="min-w-0 w-100"><div class="fw-semibold text-body text-truncate">${safe(note.title)}</div><div class="small muted mt-1 journal-preview">${preview || '<span class="muted">No note text</span>'}</div><div class="small muted mt-2"><i class="bi bi-clock me-1"></i>${safe(date)}${note.revisions?.length ? ` · ${note.revisions.length} earlier version${note.revisions.length === 1 ? '' : 's'}` : ''}</div></div></div><div class="d-flex gap-1 mt-3"><button type="button" class="btn btn-sm btn-outline-secondary" data-view-note="${safe(note.id)}" title="View note"><i class="bi bi-eye me-1"></i>View</button><button type="button" class="btn btn-sm btn-outline-primary" data-edit-journal-note="${safe(note.id)}" title="Edit note"><i class="bi bi-pencil me-1"></i>Edit</button><button type="button" class="btn btn-sm btn-outline-danger ms-auto" data-delete-note="${safe(note.id)}" title="Delete note"><i class="bi bi-trash"></i></button></div></div>`;
+            return `<div class="journal-item"><div class="d-flex justify-content-between align-items-start gap-2"><div class="min-w-0 w-100"><div class="fw-semibold text-body text-truncate">${safe(note.title)}</div><div class="small muted mt-1 journal-preview">${preview || '<span class="muted">No note text</span>'}</div>${mediaThumbs(note.media)}<div class="small muted mt-2"><i class="bi bi-clock me-1"></i>${safe(date)}${note.revisions?.length ? ` · ${note.revisions.length} earlier version${note.revisions.length === 1 ? '' : 's'}` : ''}</div></div></div><div class="d-flex gap-1 mt-3"><button type="button" class="btn btn-sm btn-outline-secondary" data-view-note="${safe(note.id)}" title="View note"><i class="bi bi-eye me-1"></i>View</button><button type="button" class="btn btn-sm btn-outline-primary" data-edit-journal-note="${safe(note.id)}" title="Edit note"><i class="bi bi-pencil me-1"></i>Edit</button><button type="button" class="btn btn-sm btn-outline-danger ms-auto" data-delete-note="${safe(note.id)}" title="Delete note"><i class="bi bi-trash"></i></button></div></div>`;
         }).join('') : '<div class="journal-item text-center small muted py-4"><i class="bi bi-journal-plus fs-4 d-block mb-2"></i>Your saved notes will appear here.</div>';
     }
     $('journalViewer').addEventListener('click', event => {
@@ -716,23 +747,113 @@
         document.execCommand('foreColor', false, $('journalTextColor').value);
         rememberJournalSelection();
     });
+    // ---- Note photos & videos ----
+    function mediaUrl(file) { return MEDIA_URL.replace('MEDIAFILEX.x', encodeURIComponent(file)); }
+    function mediaThumbs(media) {
+        if (!Array.isArray(media) || !media.length) return '';
+        const shown = media.slice(0, 4).map(item => item.type === 'video'
+            ? '<span title="Video"><i class="bi bi-play-circle-fill fs-6"></i></span>'
+            : `<span><img src="${safe(mediaUrl(item.file))}" alt="" loading="lazy"></span>`).join('');
+        return `<div class="journal-thumbs">${shown}${media.length > 4 ? `<span>+${media.length - 4}</span>` : ''}</div>`;
+    }
+    function showMediaError(message) {
+        $('journalMediaError').textContent = message;
+        $('journalMediaError').classList.toggle('d-none', !message);
+    }
+    function setDraftMedia(media) { draftMedia = media.map(item => ({ ...item })); showMediaError(''); renderDraftMedia(); }
+    function renderDraftMedia() {
+        $('journalMediaTray').querySelectorAll('.note-media:not(.is-uploading)').forEach(el => el.remove());
+        const uploading = $('journalMediaTray').firstChild;
+        draftMedia.forEach((item, index) => {
+            const tile = document.createElement('div');
+            tile.className = 'note-media';
+            tile.innerHTML = (item.type === 'video'
+                ? `<video src="${safe(mediaUrl(item.file))}" preload="metadata" muted playsinline></video><span class="note-media-tag"><i class="bi bi-camera-video me-1"></i>Video</span>`
+                : `<img src="${safe(mediaUrl(item.file))}" alt="${safe(item.name || 'Note photo')}">`)
+                + `<button type="button" class="note-media-remove" data-remove-media="${index}" title="Remove" aria-label="Remove ${safe(item.name || item.type)}"><i class="bi bi-x-lg"></i></button>`;
+            $('journalMediaTray').insertBefore(tile, uploading);
+        });
+    }
+    // Shrink big photos in the browser (max 1920px) so they upload fast; GIFs and small files are sent as-is.
+    async function shrinkImage(file) {
+        if (file.type === 'image/gif' || file.size < 1.5 * 1024 * 1024) return file;
+        try {
+            const bitmap = await createImageBitmap(file);
+            const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+            canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .85));
+            return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type:'image/jpeg' }) : file;
+        } catch (_) { return file; }
+    }
+    async function uploadNoteMedia(files) {
+        showMediaError('');
+        for (const original of files) {
+            const type = original.type.startsWith('video/') ? 'video' : original.type.startsWith('image/') ? 'image' : null;
+            if (!type) { showMediaError(`"${original.name}" is not a photo or video.`); continue; }
+            if (draftMedia.length + mediaUploads >= 20) { showMediaError('A note can have up to 20 photos/videos.'); break; }
+            const placeholder = document.createElement('div');
+            placeholder.className = 'note-media is-uploading';
+            placeholder.innerHTML = (type === 'image' ? `<img src="${URL.createObjectURL(original)}" alt="">` : '') + '<div><div class="spinner-border spinner-border-sm text-success mb-1"></div><div>Uploading…</div></div>';
+            $('journalMediaTray').appendChild(placeholder);
+            mediaUploads++; $('saveJournalNote').disabled = true;
+            try {
+                const file = type === 'image' ? await shrinkImage(original) : original;
+                if (file.size > MEDIA_LIMITS[type]) throw new Error(`"${original.name}" is too big — ${type}s can be up to ${MEDIA_LIMITS[type] / 1048576} MB.`);
+                const body = new FormData(); body.append('file', file);
+                const response = await fetch(MEDIA_UPLOAD_URL, { method:'POST', headers:{ 'Accept':'application/json', 'X-CSRF-TOKEN':CSRF_TOKEN }, body });
+                if (response.status === 413) throw new Error(`"${original.name}" is larger than the server allows. Ask your admin to raise PHP's upload_max_filesize / post_max_size.`);
+                const result = await response.json().catch(() => null);
+                if (!response.ok || !result?.file) throw new Error(result?.errors?.file?.[0] || result?.message || `Could not upload "${original.name}".`);
+                draftMedia.push({ file:result.file, type:result.type, name:result.name, size:result.size });
+            } catch (error) {
+                showMediaError(error.message);
+            } finally {
+                placeholder.querySelector('img') && URL.revokeObjectURL(placeholder.querySelector('img').src);
+                placeholder.remove();
+                mediaUploads--; $('saveJournalNote').disabled = mediaUploads > 0;
+                renderDraftMedia();
+            }
+        }
+    }
+    $('addJournalMedia').addEventListener('click', () => $('journalMediaInput').click());
+    $('journalMediaInput').addEventListener('change', event => { uploadNoteMedia([...event.target.files]); event.target.value = ''; });
+    $('journalMediaTray').addEventListener('click', event => {
+        const button = event.target.closest('[data-remove-media]'); if (!button) return;
+        draftMedia.splice(Number(button.dataset.removeMedia), 1); renderDraftMedia();
+    });
+    $('journalEditor').addEventListener('paste', event => {
+        const files = [...(event.clipboardData?.files || [])].filter(file => /^(image|video)\//.test(file.type));
+        if (files.length) { event.preventDefault(); uploadNoteMedia(files); }
+    });
+    ['dragenter', 'dragover'].forEach(name => $('journalEditor').addEventListener(name, event => {
+        if ([...(event.dataTransfer?.types || [])].includes('Files')) { event.preventDefault(); $('journalEditor').classList.add('is-dragover'); }
+    }));
+    ['dragleave', 'drop'].forEach(name => $('journalEditor').addEventListener(name, () => $('journalEditor').classList.remove('is-dragover')));
+    $('journalEditor').addEventListener('drop', event => {
+        const files = [...(event.dataTransfer?.files || [])];
+        if (files.length) { event.preventDefault(); uploadNoteMedia(files); }
+    });
     $('notesModal').addEventListener('show.bs.modal', renderNoteHistory);
     $('saveJournalNote').addEventListener('click', () => {
         const title = $('journalTitle').value.trim();
         const content = cleanRichHtml($('journalEditor').innerHTML);
-        if (!title && !richText(content).trim()) { $('journalTitle').focus(); return; }
+        if (mediaUploads) { showMediaError('Please wait — your photos/videos are still uploading.'); return; }
+        const media = draftMedia.map(({ file, type, name, size }) => ({ file, type, name, size }));
+        if (!title && !richText(content).trim() && !media.length) { $('journalTitle').focus(); return; }
         const now = new Date().toISOString();
         if (editingJournalId) {
             const note = state.notes.find(item => item.id === editingJournalId);
             if (note) {
                 note.revisions = Array.isArray(note.revisions) ? note.revisions : [];
-                note.revisions.unshift({ title:note.title, content:note.content, savedAt:note.updatedAt || note.savedAt });
-                note.title = title || 'Untitled note'; note.content = content; note.updatedAt = now;
+                note.revisions.unshift({ title:note.title, content:note.content, savedAt:note.updatedAt || note.savedAt, media:note.media || [] });
+                note.title = title || 'Untitled note'; note.content = content; note.media = media; note.updatedAt = now;
             }
         } else {
-            state.notes.unshift({ id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title:title || 'Untitled note', content, savedAt:now, revisions:[] });
+            state.notes.unshift({ id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), title:title || 'Untitled note', content, media, savedAt:now, revisions:[] });
         }
-        editingJournalId = null; $('journalTitle').value = ''; $('journalEditor').innerHTML = ''; $('saveJournalNote').innerHTML = '<i class="bi bi-bookmark-check me-1"></i>Save to history'; renderNoteHistory(); persist();
+        editingJournalId = null; $('journalTitle').value = ''; $('journalEditor').innerHTML = ''; setDraftMedia([]); $('saveJournalNote').innerHTML = '<i class="bi bi-bookmark-check me-1"></i>Save to history'; renderNoteHistory(); persist();
     });
     $('journalHistory').addEventListener('click', event => {
         const viewButton = event.target.closest('[data-view-note]');
@@ -743,7 +864,7 @@
         const editButton = event.target.closest('[data-edit-journal-note]');
         if (editButton) {
             const note = state.notes.find(item => item.id === editButton.dataset.editJournalNote); if (!note) return;
-            editingJournalId = note.id; $('journalTitle').value = note.title; $('journalEditor').innerHTML = cleanRichHtml(note.content || ''); $('saveJournalNote').innerHTML = '<i class="bi bi-check2 me-1"></i>Save changes'; $('journalEditor').focus();
+            editingJournalId = note.id; $('journalTitle').value = note.title; $('journalEditor').innerHTML = cleanRichHtml(note.content || ''); setDraftMedia(note.media || []); $('saveJournalNote').innerHTML = '<i class="bi bi-check2 me-1"></i>Save changes'; $('journalEditor').focus();
             $('journalEditor').scrollIntoView({ behavior:'smooth', block:'center' }); return;
         }
         const deleteButton = event.target.closest('[data-delete-note]');
@@ -772,7 +893,7 @@
         const note = state.notes.find(item => item.id === pendingNoteDeleteId);
         if (!note) return;
         state.notes = state.notes.filter(item => item.id !== note.id);
-        if (editingJournalId === note.id) { editingJournalId = null; $('journalTitle').value = ''; $('journalEditor').innerHTML = ''; $('saveJournalNote').innerHTML = '<i class="bi bi-bookmark-check me-1"></i>Save to history'; }
+        if (editingJournalId === note.id) { editingJournalId = null; $('journalTitle').value = ''; $('journalEditor').innerHTML = ''; setDraftMedia([]); $('saveJournalNote').innerHTML = '<i class="bi bi-bookmark-check me-1"></i>Save to history'; }
         $('journalViewer').classList.add('d-none');
         closeDeleteNoteDialog(); renderNoteHistory(); persist();
     });
