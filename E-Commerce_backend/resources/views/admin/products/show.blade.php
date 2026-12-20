@@ -127,7 +127,7 @@
                             </label>
                             <p class="mb-0 bg-light rounded-3 p-3">
                                 @if ($product->status)
-                                    <span class="badge bg-success-subtle text-success-emphasis">{{ __('Published') }}</span>
+                                    <span class="badge bg-success-subtle text-success-emphasis status-ok">{{ __('Published') }}</span>
                                 @else
                                     <span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Hidden') }}</span>
                                 @endif

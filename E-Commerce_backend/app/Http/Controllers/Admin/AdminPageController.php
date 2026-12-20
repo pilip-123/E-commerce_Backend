@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AppSetting;
 use App\Models\Permission;
 use App\Models\PermissionRole;
 use App\Models\User;
@@ -183,6 +184,32 @@ class AdminPageController extends Controller
         $user->update(['notification_preferences' => $prefs]);
 
         return response()->json(['success' => true, 'message' => 'Preference saved.']);
+    }
+
+    /**
+     * Save the system-wide theme color and Christmas light colors (admins only).
+     * Sending reset=1 restores the defaults.
+     */
+    public function updateSystemColors(Request $request): \Illuminate\Http\JsonResponse
+    {
+        if ($request->boolean('reset')) {
+            AppSetting::forget('theme_primary');
+            AppSetting::forget('xmas_light_colors');
+
+            return response()->json(['success' => true, 'message' => __('Colors reset to defaults.')]);
+        }
+
+        $hex = ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'];
+        $validated = $request->validate([
+            'primary' => $hex,
+            'lights' => ['required', 'array', 'size:5'],
+            'lights.*' => $hex,
+        ]);
+
+        AppSetting::setValue('theme_primary', strtolower($validated['primary']));
+        AppSetting::setValue('xmas_light_colors', json_encode(array_map('strtolower', array_values($validated['lights']))));
+
+        return response()->json(['success' => true, 'message' => __('System colors saved for everyone.')]);
     }
 
     public function permissions(): View

@@ -5,9 +5,9 @@
 @section('content')
 <style>
 .profile-page {
-  --accent: #16a34a;
-  --accent-soft: rgba(34, 197, 94, 0.08);
-  --accent-light: #f0fdf4;
+  --accent: var(--theme);
+  --accent-soft: rgba(var(--theme-rgb), 0.08);
+  --accent-light: color-mix(in srgb, var(--theme) 6%, var(--admin-surface));
   --bg: #f8fff9;
   --radius: 16px;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -16,9 +16,9 @@
 }
 
 [data-theme="dark"] .profile-page {
-  --accent: #34d399;
-  --accent-soft: rgba(52, 211, 153, 0.12);
-  --accent-light: rgba(52, 211, 153, 0.06);
+  --accent: var(--theme-light);
+  --accent-soft: rgba(var(--theme-rgb), 0.12);
+  --accent-light: rgba(var(--theme-rgb), 0.06);
   --bg: #0f172a;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
@@ -28,7 +28,11 @@
   height: 200px;
   border-radius: var(--radius) var(--radius) 0 0;
   overflow: hidden;
-  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 50%, #4ade80 100%);
+  background: linear-gradient(135deg, var(--theme-softer) 0%, var(--theme-pale) 50%, var(--theme-light) 100%);
+}
+
+[data-theme="dark"] .cover-banner {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme) 22%, #0f172a) 0%, color-mix(in srgb, var(--theme) 45%, #0f172a) 55%, color-mix(in srgb, var(--theme) 70%, #0f172a) 100%);
 }
 
 .profile-bar {
@@ -73,7 +77,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent), #22c55e);
+  background: linear-gradient(135deg, var(--accent), var(--theme-bright));
   color: #fff;
   font-size: 2rem;
   font-weight: 700;
@@ -108,7 +112,7 @@
   padding: 10px 22px;
   border: 0;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--theme);
   color: #fff;
   font-weight: 600;
   font-size: 0.88rem;
@@ -222,7 +226,7 @@
 
 .tab-btn:hover {
   color: var(--accent);
-  background: rgba(34, 197, 94, 0.04);
+  background: rgba(var(--theme-rgb), 0.04);
 }
 
 .tab-btn.active {

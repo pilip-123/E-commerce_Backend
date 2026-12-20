@@ -87,7 +87,7 @@ document.querySelectorAll('.actual-qty').forEach(function(input) {
         if (diff < 0) {
             badge.classList.add('bg-danger-subtle', 'text-danger-emphasis');
         } else if (diff > 0) {
-            badge.classList.add('bg-success-subtle', 'text-success-emphasis');
+            badge.classList.add('bg-success-subtle', 'text-success-emphasis', 'status-ok');
         } else {
             badge.classList.add('bg-secondary-subtle', 'text-secondary-emphasis');
         }

@@ -36,7 +36,7 @@
                             <th class="text-muted small fw-bold">{{ __('Status') }}</th>
                             <td>
                                 @if ($promotion->start_date <= now() && $promotion->end_date >= now())
-                                    <span class="badge bg-success-subtle text-success-emphasis">{{ __('Active') }}</span>
+                                    <span class="badge bg-success-subtle text-success-emphasis status-ok">{{ __('Active') }}</span>
                                 @else
                                     <span class="badge bg-danger-subtle text-danger-emphasis">{{ __('Inactive') }}</span>
                                 @endif

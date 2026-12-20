@@ -5,13 +5,13 @@
 @push('styles')
 <style>
     .saving-app { --save-blue:#3978f6; --save-orange:#f59e0b; color:var(--admin-text); }
-    .saving-app .saving-hero { position:relative; overflow:hidden; border:0; border-radius:24px; padding:clamp(22px,4vw,38px); color:#fff; background:linear-gradient(120deg,#064e3b 0%,#047857 48%,#10b981 100%); box-shadow:0 18px 42px rgba(4,120,87,.18); }
+    .saving-app .saving-hero { position:relative; overflow:hidden; border:0; border-radius:24px; padding:clamp(22px,4vw,38px); color:#fff; background:linear-gradient(120deg,var(--theme-deep) 0%,var(--theme-strong) 48%,var(--theme-bright) 100%); box-shadow:0 18px 42px rgba(var(--theme-rgb), .18); }
     .saving-app .saving-hero:after { content:""; position:absolute; width:280px; height:280px; right:-65px; top:-120px; border:1px solid #ffffff2b; border-radius:50%; box-shadow:0 0 0 32px #ffffff0b,0 0 0 64px #ffffff08; }
     .saving-app .saving-hero > * { position:relative; z-index:1; }
     .saving-app .hero-action { border:1px solid #ffffff73; background:#ffffff16; color:#fff; border-radius:12px; padding:10px 15px; font-weight:650; }
-    .saving-app .hero-action:hover { color:#064e3b; background:#fff; }
-    .saving-app .currency-select { width:auto; min-width:145px; border:1px solid #ffffff70; border-radius:10px; background-color:#ffffffed; color:#064e3b; box-shadow:0 4px 14px rgba(0,0,0,.08); }
-    .saving-app .currency-select:focus { border-color:#a7f3d0; box-shadow:0 0 0 .2rem rgba(167,243,208,.3); }
+    .saving-app .hero-action:hover { color:var(--theme-deep); background:#fff; }
+    .saving-app .currency-select { width:auto; min-width:145px; border:1px solid #ffffff70; border-radius:10px; background-color:#ffffffed; color:var(--theme-deep); box-shadow:0 4px 14px rgba(0,0,0,.08); }
+    .saving-app .currency-select:focus { border-color:var(--theme-softer); box-shadow:0 0 0 .2rem rgba(var(--theme-rgb), .3); }
     .saving-app .save-card, .saving-app .save-tile { background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:18px; color:var(--admin-text); }
     .saving-app .kpi-card { position:relative; overflow:hidden; min-height:172px; display:flex; flex-direction:column; padding:18px 18px 16px; border:1px solid var(--admin-border); border-radius:20px; background:radial-gradient(120% 90% at 100% 0%,var(--kpi-soft) 0%,transparent 55%),var(--admin-surface); box-shadow:0 8px 24px rgba(15,23,42,.045); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
     .saving-app .kpi-card:before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--kpi-color),transparent 85%); }
@@ -33,12 +33,12 @@
     .saving-app .kpi-spent { --kpi-color:#d97706; --kpi-soft:#fff0d2; }
     .saving-app .kpi-year { --kpi-color:#3978f6; --kpi-soft:#e1ecff; }
     .saving-app .kpi-net { --kpi-color:#7c3aed; --kpi-soft:#eee5ff; }
-    [data-theme="dark"] .saving-app .kpi-saved { --kpi-color:#6ee7b7; --kpi-soft:#064e3b; }
+    [data-theme="dark"] .saving-app .kpi-saved { --kpi-color:var(--theme-pale); --kpi-soft:var(--theme-deep); }
     [data-theme="dark"] .saving-app .kpi-spent { --kpi-color:#fbbf24; --kpi-soft:#713f12; }
     [data-theme="dark"] .saving-app .kpi-year { --kpi-color:#93c5fd; --kpi-soft:#1e3a8a; }
     [data-theme="dark"] .saving-app .kpi-net { --kpi-color:#c4b5fd; --kpi-soft:#4c1d95; }
     .saving-app .tile-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; color:var(--admin-primary); background:var(--admin-primary-light); font-size:18px; margin-bottom:12px; }
-    .saving-app .save-tile { --tile:#10b981; --tile-ink:color-mix(in srgb,var(--tile) 78%,var(--admin-text)); position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:2px; height:100%; padding:16px; text-align:left; border:1px solid var(--admin-border); border-radius:18px; background:var(--admin-surface); box-shadow:0 3px 12px rgba(15,23,42,.03); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease; }
+    .saving-app .save-tile { --tile:var(--theme-bright); --tile-ink:color-mix(in srgb,var(--tile) 78%,var(--admin-text)); position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:flex-start; gap:2px; height:100%; padding:16px; text-align:left; border:1px solid var(--admin-border); border-radius:18px; background:var(--admin-surface); box-shadow:0 3px 12px rgba(15,23,42,.03); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease; }
     .saving-app .save-tile:before { content:""; position:absolute; width:150px; height:150px; right:-62px; top:-74px; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--tile) 24%,transparent),transparent 70%); transition:transform .35s ease; pointer-events:none; }
     .saving-app .save-tile:hover { transform:translateY(-3px); border-color:color-mix(in srgb,var(--tile) 45%,var(--admin-border)); box-shadow:0 14px 28px color-mix(in srgb,var(--tile) 16%,transparent); }
     .saving-app .save-tile:hover:before { transform:scale(1.4); }
@@ -76,7 +76,7 @@
     .saving-app .entry-table tbody tr:hover td { background:var(--card-muted-bg); }
     .saving-app .entry-table tbody tr:hover { box-shadow:0 6px 16px rgba(15,23,42,.06); }
     .saving-app .entry-table tbody tr:hover td:first-child { box-shadow:inset 3px 0 0 var(--row-accent,var(--admin-primary)); }
-    .saving-app .entry-table tbody tr.row-saved { --row-accent:#10b981; }
+    .saving-app .entry-table tbody tr.row-saved { --row-accent:var(--theme-bright); }
     .saving-app .entry-table tbody tr.row-spent { --row-accent:#f59e0b; }
     .saving-app .entry-table tbody tr td.empty { border-radius:14px; border:1px dashed var(--admin-border); }
     .saving-app .entry-main { display:flex; align-items:center; gap:11px; min-width:0; }
@@ -93,7 +93,7 @@
     .saving-app .entry-group td { padding:10px 4px 2px !important; background:transparent !important; border:0 !important; color:var(--admin-text-muted); font-size:.7rem; font-weight:750; text-transform:uppercase; letter-spacing:.07em; }
     .saving-app .entry-group span { float:right; text-transform:none; letter-spacing:0; font-weight:700; }
     .saving-app .rel-bar { position:relative; height:6px; min-width:60px; border-radius:99px; background:var(--admin-border); overflow:hidden; }
-    .saving-app .rel-bar > span { position:absolute; inset:0 auto 0 0; border-radius:99px; background:linear-gradient(90deg,var(--bar-a,#34d399),var(--bar-b,#059669)); }
+    .saving-app .rel-bar > span { position:absolute; inset:0 auto 0 0; border-radius:99px; background:linear-gradient(90deg,var(--bar-a,var(--theme-light)),var(--bar-b,var(--theme))); }
     .saving-app .rel-bar.blue { --bar-a:#60a5fa; --bar-b:#2563eb; }
     .saving-app .split-bar { display:flex; height:7px; min-width:90px; border-radius:99px; overflow:hidden; background:var(--admin-border); gap:2px; }
     .saving-app .split-bar > span:first-child { background:#3b82f6; }
@@ -117,7 +117,7 @@
     .saving-app .monthly-goal { padding:clamp(16px,2.5vw,28px); border:1px solid var(--admin-border); border-radius:22px; background:var(--admin-surface); box-shadow:0 10px 30px rgba(15,23,42,.045); }
     .saving-app .monthly-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; margin-bottom:22px; }
     .saving-app .monthly-title { display:flex; align-items:center; gap:13px; }
-    .saving-app .monthly-title-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:16px; color:#07845a; background:linear-gradient(145deg,#d1fae5,#a7f3d0); font-size:24px; }
+    .saving-app .monthly-title-icon { width:52px; height:52px; display:grid; place-items:center; border-radius:16px; color:var(--theme-strong); background:linear-gradient(145deg,var(--theme-soft),var(--theme-softer)); font-size:24px; }
     .saving-app .month-controls { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
     .saving-app .month-control { min-height:42px; border-radius:11px; }
     .saving-app .month-kpi { position:relative; display:flex; align-items:center; gap:13px; min-height:105px; padding:16px; overflow:hidden; border:1px solid var(--admin-border); border-radius:16px; background:linear-gradient(145deg,var(--admin-surface),var(--kpi-soft)); }
@@ -129,7 +129,7 @@
     .saving-app .month-kpi-left { --kpi-color:#8b5cf6; --kpi-soft:#f0eaff; }
     .saving-app .month-kpi-progress { --kpi-color:#0d9488; --kpi-soft:#d8f7f0; }
     [data-theme="dark"] .saving-app .month-kpi-target { --kpi-color:#93c5fd; --kpi-soft:#1e3a8a; }
-    [data-theme="dark"] .saving-app .month-kpi-saved { --kpi-color:#6ee7b7; --kpi-soft:#064e3b; }
+    [data-theme="dark"] .saving-app .month-kpi-saved { --kpi-color:var(--theme-pale); --kpi-soft:var(--theme-deep); }
     [data-theme="dark"] .saving-app .month-kpi-left { --kpi-color:#c4b5fd; --kpi-soft:#4c1d95; }
     [data-theme="dark"] .saving-app .month-kpi-progress { --kpi-color:#5eead4; --kpi-soft:#134e4a; }
     .saving-app .monthly-chart-panel { padding:18px; }
@@ -144,24 +144,24 @@
     .saving-app .week-best-icon { color:#e8a317; }
     .saving-app .month-bottom-card { height:100%; padding:18px; border:1px solid var(--admin-border); border-radius:16px; background:var(--card-muted-bg); }
     .saving-app .plans-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 22px; border:1px solid var(--admin-border); border-radius:20px; background:linear-gradient(120deg,var(--admin-surface),var(--card-muted-bg)); }
-    .saving-app .plans-heading-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:15px; color:#087f5b; background:#d1fae5; font-size:22px; }
+    .saving-app .plans-heading-icon { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:15px; color:var(--theme-strong); background:var(--theme-soft); font-size:22px; }
     .saving-app .plan-form-card { position:sticky; top:18px; padding:20px; }
     .saving-app .plan-form-card .form-control, .saving-app .plan-form-card .form-select { min-height:44px; border-radius:11px; }
     .saving-app .plan-card { position:relative; overflow:hidden; padding:18px; border:1px solid var(--admin-border); border-radius:19px; background:linear-gradient(145deg,var(--admin-surface),var(--card-muted-bg)); box-shadow:0 7px 22px rgba(15,23,42,.045); transition:transform .18s ease,box-shadow .18s ease; }
     .saving-app .plan-card:hover { transform:translateY(-2px); box-shadow:0 13px 28px rgba(15,23,42,.09); }
-    .saving-app .plan-card-icon { display:grid; place-items:center; width:43px; height:43px; flex:none; border-radius:14px; color:#087f5b; background:#d1fae5; font-size:19px; }
+    .saving-app .plan-card-icon { display:grid; place-items:center; width:43px; height:43px; flex:none; border-radius:14px; color:var(--theme-strong); background:var(--theme-soft); font-size:19px; }
     .saving-app .plan-card .progress { height:11px; overflow:hidden; border-radius:99px; }
-    .saving-app .plan-card .progress-bar { border-radius:99px; background:linear-gradient(90deg,#10b981,#34d399); }
+    .saving-app .plan-card .progress-bar { border-radius:99px; background:linear-gradient(90deg,var(--theme-bright),var(--theme-light)); }
     .saving-app .plan-detail { padding:11px 12px; border:1px solid var(--admin-border); border-radius:12px; background:var(--admin-surface); }
     .saving-app .plan-detail-label { color:var(--admin-text-muted); font-size:.68rem; }
     .saving-app .plan-detail-value { margin-top:3px; font-size:.9rem; font-weight:750; }
     .saving-app .coach-card { height:100%; padding:19px; border:1px solid var(--admin-border); border-radius:17px; background:linear-gradient(135deg,var(--admin-surface),var(--card-muted-bg)); }
-    .saving-app .coach-icon { display:grid; place-items:center; width:39px; height:39px; flex:none; border-radius:12px; color:#087f5b; background:#d1fae5; }
+    .saving-app .coach-icon { display:grid; place-items:center; width:39px; height:39px; flex:none; border-radius:12px; color:var(--theme-strong); background:var(--theme-soft); }
     .saving-app .coach-stat { height:100%; padding:12px; border:1px solid var(--admin-border); border-radius:12px; background:var(--admin-surface); }
     .saving-app .coach-stat-label { color:var(--admin-text-muted); font-size:.7rem; }
     .saving-app .coach-stat-value { margin-top:4px; font-size:clamp(.95rem,1.7vw,1.2rem); font-weight:780; overflow-wrap:anywhere; }
-    [data-theme="dark"] .saving-app .coach-icon { color:#6ee7b7; background:#064e3b; }
-    [data-theme="dark"] .saving-app .plans-heading-icon, [data-theme="dark"] .saving-app .plan-card-icon { color:#6ee7b7; background:#064e3b; }
+    [data-theme="dark"] .saving-app .coach-icon { color:var(--theme-pale); background:var(--theme-deep); }
+    [data-theme="dark"] .saving-app .plans-heading-icon, [data-theme="dark"] .saving-app .plan-card-icon { color:var(--theme-pale); background:var(--theme-deep); }
     @media(max-width:575px) { .saving-app .monthly-heading { align-items:flex-start; } .saving-app .month-controls { display:grid; grid-template-columns:1fr 1fr; width:100%; } .saving-app .month-controls .btn { grid-column:span 2; } .saving-app .month-kpi { padding:12px 10px; gap:9px; min-height:92px; } .saving-app .month-kpi-icon { width:38px; height:38px; font-size:17px; } .saving-app .month-kpi-label { font-size:.68rem; } .saving-app .monthly-chart-panel { padding:12px; } }
     .saving-app .chart-tooltip { position:absolute; display:none; z-index:3; pointer-events:none; min-width:150px; padding:10px 12px; border-radius:12px; background:rgba(17,24,39,.94); color:#fff; font-size:12px; box-shadow:0 12px 28px #0004; backdrop-filter:blur(6px); }
     .saving-app .chart-tooltip .tt-title { margin-bottom:6px; font-weight:750; font-size:12.5px; }
@@ -191,17 +191,17 @@
     .saving-app .cur-switch input { position:absolute; opacity:0; pointer-events:none; }
     .saving-app .cur-switch label { position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:50px; padding:4px 8px; border-radius:999px; font-size:.68rem; font-weight:700; color:var(--admin-text-muted); cursor:pointer; user-select:none; transition:color .2s ease; }
     .saving-app .cur-switch label b { font-size:1rem; line-height:1; font-family:'Kantumruy Pro',system-ui,sans-serif; }
-    .saving-app .cur-switch__thumb { position:absolute; z-index:0; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); border-radius:999px; background:linear-gradient(135deg,#10b981,#047857); box-shadow:0 4px 10px -4px rgba(4,120,87,.6); transition:transform .25s cubic-bezier(.2,.8,.2,1); }
+    .saving-app .cur-switch__thumb { position:absolute; z-index:0; top:3px; bottom:3px; left:3px; width:calc(50% - 3px); border-radius:999px; background:linear-gradient(135deg,var(--theme-bright),var(--theme-strong)); box-shadow:0 4px 10px -4px rgba(var(--theme-rgb), .6); transition:transform .25s cubic-bezier(.2,.8,.2,1); }
     .saving-app .cur-switch input:nth-of-type(2):checked ~ .cur-switch__thumb { transform:translateX(100%); }
     .saving-app .cur-switch input:checked + label { color:#fff; }
-    .saving-app .cur-switch input:focus-visible + label { outline:2px solid #10b981; outline-offset:2px; }
+    .saving-app .cur-switch input:focus-visible + label { outline:2px solid var(--theme-bright); outline-offset:2px; }
     .saving-app #planForm .entry-form__head h3 { font-size:clamp(1rem,1.4vw,1.15rem); }
     .saving-app #planForm .cur-switch__thumb { background:linear-gradient(135deg,#f472b6,#db2777); box-shadow:0 4px 10px -4px rgba(219,39,119,.6); }
     .saving-app .entry-form[data-kind="spent"] .cur-switch__thumb { background:linear-gradient(135deg,#fbbf24,#d97706); box-shadow:0 4px 10px -4px rgba(217,119,6,.6); }
     .saving-app .amount-field { position:relative; }
     .saving-app .amount-field__sym { position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:1.05rem; font-weight:800; font-family:'Kantumruy Pro',system-ui,sans-serif; color:var(--admin-text-muted); pointer-events:none; transition:transform .2s ease; }
     .saving-app .amount-field .form-control { padding-left:34px; font-weight:700; }
-    .saving-app .amount-field.is-bump .amount-field__sym { transform:translateY(-50%) scale(1.3); color:#10b981; }
+    .saving-app .amount-field.is-bump .amount-field__sym { transform:translateY(-50%) scale(1.3); color:var(--theme-bright); }
     .saving-app .note-preview { display:block; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .saving-app .note-icon { color:var(--admin-primary); }
     .saving-app #journalEditor:empty:before { content:attr(data-placeholder); color:var(--admin-text-muted); }
@@ -228,21 +228,21 @@
     .saving-app .journal-thumbs { display:flex; gap:4px; margin-top:8px; }
     .saving-app .journal-thumbs span { position:relative; width:38px; height:38px; overflow:hidden; flex:none; display:grid; place-items:center; border-radius:8px; border:1px solid var(--admin-border); background:var(--admin-surface); color:var(--admin-text-muted); font-size:.7rem; font-weight:700; }
     .saving-app .journal-thumbs img { width:100%; height:100%; object-fit:cover; }
-    .saving-app #journalEditor.is-dragover { border-color:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,.2); }
+    .saving-app #journalEditor.is-dragover { border-color:var(--theme-bright); box-shadow:0 0 0 3px rgba(var(--theme-rgb), .2); }
     .saving-app .note-delete-overlay { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:18px; background:rgba(15,23,42,.58); backdrop-filter:blur(5px); }
     .saving-app .note-delete-overlay.d-none { display:none; }
     .saving-app .note-delete-card { width:min(100%,340px); padding:22px 24px 20px; border:1px solid var(--admin-border); border-radius:18px; background:var(--admin-surface); color:var(--admin-text); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.24); animation:note-dialog-in .18s ease-out; }
     @keyframes note-dialog-in { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
     .saving-app .table > :not(caption) > * > * { padding-top:.85rem; padding-bottom:.85rem; }
-    .saving-app .table-toggle[aria-pressed="true"] { background:var(--admin-primary); color:#fff; }
+    .saving-app .table-toggle[aria-pressed="true"] { background:var(--theme); color:#fff; }
     /* ---- Add money to a buying plan: "savings jar" dialog ---- */
-    .saving-app .plan-add-overlay { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:16px; background:radial-gradient(circle at 50% 30%,rgba(16,185,129,.22),rgba(15,23,42,.66) 60%); backdrop-filter:blur(6px); animation:plan-fade .2s ease-out; }
+    .saving-app .plan-add-overlay { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:16px; background:radial-gradient(circle at 50% 30%,rgba(var(--theme-rgb), .22),rgba(15,23,42,.66) 60%); backdrop-filter:blur(6px); animation:plan-fade .2s ease-out; }
     .saving-app .plan-add-overlay.d-none { display:none; }
-    .saving-app .plan-add-card { position:relative; width:min(100%,430px); max-height:calc(100vh - 32px); overflow:auto; padding:22px 22px 18px; border:1px solid var(--admin-border); border-radius:26px; background:linear-gradient(170deg,color-mix(in srgb,#10b981 9%,var(--admin-surface)),var(--admin-surface) 42%); color:var(--admin-text); box-shadow:0 30px 80px rgba(0,0,0,.3); animation:plan-pop .32s cubic-bezier(.2,1.3,.4,1); }
+    .saving-app .plan-add-card { position:relative; width:min(100%,430px); max-height:calc(100vh - 32px); overflow:auto; padding:22px 22px 18px; border:1px solid var(--admin-border); border-radius:26px; background:linear-gradient(170deg,color-mix(in srgb,var(--theme-bright) 9%,var(--admin-surface)),var(--admin-surface) 42%); color:var(--admin-text); box-shadow:0 30px 80px rgba(0,0,0,.3); animation:plan-pop .32s cubic-bezier(.2,1.3,.4,1); }
     .saving-app .plan-add-close { position:absolute; top:14px; right:14px; width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--card-muted-bg); color:var(--admin-text-muted); transition:transform .2s ease,color .2s ease; }
     .saving-app .plan-add-close:hover { transform:rotate(90deg); color:var(--admin-text); }
     .saving-app .plan-add-top { display:flex; align-items:center; gap:18px; margin-bottom:18px; padding-right:30px; }
-    .saving-app .plan-add-eyebrow { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:99px; background:color-mix(in srgb,#10b981 14%,transparent); color:#059669; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .saving-app .plan-add-eyebrow { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:99px; background:color-mix(in srgb,var(--theme-bright) 14%,transparent); color:var(--theme); font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
     .saving-app .plan-add-top h2 { margin:6px 0 3px; font-size:1.18rem; font-weight:800; overflow-wrap:anywhere; }
     .saving-app .plan-add-meta { margin:0; color:var(--admin-text-muted); font-size:.8rem; }
     .saving-app .plan-add-meta b { color:var(--admin-text); }
@@ -250,48 +250,48 @@
     .saving-app .plan-jar { flex:none; position:relative; width:76px; height:96px; }
     .saving-app .plan-jar__lid { position:absolute; left:14px; right:14px; top:0; height:11px; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg,#fbbf24,#d97706); box-shadow:inset 0 -2px 0 rgba(0,0,0,.15); z-index:2; }
     .saving-app .plan-jar__lid::after { content:''; position:absolute; left:50%; top:3px; width:20px; height:3px; margin-left:-10px; border-radius:3px; background:rgba(0,0,0,.35); }
-    .saving-app .plan-jar__body { position:absolute; inset:9px 0 0; overflow:hidden; border:2.5px solid color-mix(in srgb,#10b981 45%,var(--admin-border)); border-radius:16px 16px 22px 22px; background:color-mix(in srgb,#10b981 5%,var(--admin-surface)); }
+    .saving-app .plan-jar__body { position:absolute; inset:9px 0 0; overflow:hidden; border:2.5px solid color-mix(in srgb,var(--theme-bright) 45%,var(--admin-border)); border-radius:16px 16px 22px 22px; background:color-mix(in srgb,var(--theme-bright) 5%,var(--admin-surface)); }
     .saving-app .plan-jar__body::after { content:''; position:absolute; left:9px; top:10px; width:7px; height:44%; border-radius:6px; background:rgba(255,255,255,.55); z-index:3; }
-    .saving-app .plan-jar__fill { position:absolute; left:0; right:0; bottom:0; height:0; background:linear-gradient(180deg,#34d399,#059669); transition:height .7s cubic-bezier(.3,1.4,.5,1); z-index:1; }
-    .saving-app .plan-jar__fill::before { content:''; position:absolute; left:-10%; right:-10%; top:-5px; height:10px; border-radius:50%; background:#6ee7b7; animation:plan-wave 2.4s ease-in-out infinite; }
-    .saving-app .plan-jar__fill--preview { z-index:0; background:repeating-linear-gradient(-45deg,rgba(16,185,129,.35) 0 6px,rgba(16,185,129,.18) 6px 12px); transition:height .35s ease; }
+    .saving-app .plan-jar__fill { position:absolute; left:0; right:0; bottom:0; height:0; background:linear-gradient(180deg,var(--theme-light),var(--theme)); transition:height .7s cubic-bezier(.3,1.4,.5,1); z-index:1; }
+    .saving-app .plan-jar__fill::before { content:''; position:absolute; left:-10%; right:-10%; top:-5px; height:10px; border-radius:50%; background:var(--theme-pale); animation:plan-wave 2.4s ease-in-out infinite; }
+    .saving-app .plan-jar__fill--preview { z-index:0; background:repeating-linear-gradient(-45deg,rgba(var(--theme-rgb), .35) 0 6px,rgba(var(--theme-rgb), .18) 6px 12px); transition:height .35s ease; }
     .saving-app .plan-jar__fill--preview::before { display:none; }
     .saving-app .plan-jar__icon { position:absolute; inset:0; display:grid; place-items:center; z-index:4; color:var(--admin-text); font-size:24px; text-shadow:0 1px 0 rgba(255,255,255,.6); }
-    .saving-app .plan-jar__pct { position:absolute; left:50%; bottom:-10px; z-index:5; transform:translateX(-50%); padding:1px 8px; border-radius:99px; background:#059669; color:#fff; font-size:.66rem; font-weight:800; white-space:nowrap; box-shadow:0 4px 10px -3px rgba(5,150,105,.6); }
+    .saving-app .plan-jar__pct { position:absolute; left:50%; bottom:-10px; z-index:5; transform:translateX(-50%); padding:1px 8px; border-radius:99px; background:var(--theme); color:#fff; font-size:.66rem; font-weight:800; white-space:nowrap; box-shadow:0 4px 10px -3px rgba(var(--theme-rgb), .6); }
     .saving-app .plan-coin { position:absolute; left:50%; top:-26px; z-index:6; width:18px; height:18px; margin-left:-9px; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 65%,#b45309); color:#78350f; font-size:10px; font-weight:900; box-shadow:0 2px 4px rgba(0,0,0,.25); animation:plan-coin-drop .7s cubic-bezier(.5,0,.8,.6) forwards; }
     /* Amount input */
     .saving-app .plan-add-label { display:block; margin-bottom:6px; color:var(--admin-text-muted); font-size:.76rem; font-weight:700; }
     .saving-app .plan-add-amount { position:relative; display:flex; align-items:center; gap:6px; padding:8px 16px; border:2px solid var(--admin-border); border-radius:18px; background:var(--admin-surface); transition:border-color .2s ease,box-shadow .2s ease; }
-    .saving-app .plan-add-amount:focus-within { border-color:#10b981; box-shadow:0 0 0 4px color-mix(in srgb,#10b981 18%,transparent); }
+    .saving-app .plan-add-amount:focus-within { border-color:var(--theme-bright); box-shadow:0 0 0 4px color-mix(in srgb,var(--theme-bright) 18%,transparent); }
     .saving-app .plan-add-amount.is-invalid { border-color:#ef4444; animation:plan-shake .35s ease; }
-    .saving-app .plan-add-amount span { color:#10b981; font-size:1.6rem; font-weight:800; font-family:'Kantumruy Pro',system-ui,sans-serif; }
+    .saving-app .plan-add-amount span { color:var(--theme-bright); font-size:1.6rem; font-weight:800; font-family:'Kantumruy Pro',system-ui,sans-serif; }
     .saving-app .plan-add-amount input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:var(--admin-text); font-size:2rem; font-weight:800; font-variant-numeric:tabular-nums; -moz-appearance:textfield; }
     .saving-app .plan-add-amount input::-webkit-outer-spin-button, .saving-app .plan-add-amount input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
     .saving-app .plan-add-amount input::placeholder { color:color-mix(in srgb,var(--admin-text-muted) 50%,transparent); }
     .saving-app .plan-add-chips { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 16px; }
     .saving-app .plan-chip { display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border:1px solid var(--admin-border); border-radius:99px; background:var(--card-muted-bg); color:var(--admin-text); font-size:.76rem; font-weight:700; transition:transform .15s ease,border-color .15s ease,background .15s ease; }
-    .saving-app .plan-chip:hover { transform:translateY(-2px); border-color:#10b981; }
-    .saving-app .plan-chip.is-active { border-color:#10b981; background:color-mix(in srgb,#10b981 15%,var(--admin-surface)); color:#047857; }
+    .saving-app .plan-chip:hover { transform:translateY(-2px); border-color:var(--theme-bright); }
+    .saving-app .plan-chip.is-active { border-color:var(--theme-bright); background:color-mix(in srgb,var(--theme-bright) 15%,var(--admin-surface)); color:var(--theme-strong); }
     .saving-app .plan-chip--finish { border-style:dashed; border-color:#f59e0b; }
     /* Before / after bar */
     .saving-app .plan-add-track { position:relative; height:12px; border-radius:99px; background:var(--admin-border); overflow:hidden; }
     .saving-app .plan-add-track i { position:absolute; top:0; bottom:0; left:0; border-radius:99px; }
-    .saving-app .plan-add-track .now { background:#059669; z-index:1; transition:width .6s ease; }
-    .saving-app .plan-add-track .next { background:repeating-linear-gradient(-45deg,#34d399 0 6px,#6ee7b7 6px 12px); background-size:17px 17px; animation:plan-stripes .8s linear infinite; transition:width .35s ease; }
+    .saving-app .plan-add-track .now { background:var(--theme); z-index:1; transition:width .6s ease; }
+    .saving-app .plan-add-track .next { background:repeating-linear-gradient(-45deg,var(--theme-light) 0 6px,var(--theme-pale) 6px 12px); background-size:17px 17px; animation:plan-stripes .8s linear infinite; transition:width .35s ease; }
     .saving-app .plan-add-scale { display:flex; justify-content:space-between; margin-top:6px; color:var(--admin-text-muted); font-size:.7rem; font-weight:650; }
     .saving-app .plan-add-msg { display:flex; align-items:flex-start; gap:9px; min-height:48px; margin:14px 0 4px; padding:10px 12px; border-radius:14px; background:var(--card-muted-bg); font-size:.82rem; line-height:1.4; }
     .saving-app .plan-add-msg .emoji { font-size:1.2rem; line-height:1.1; }
-    .saving-app .plan-add-msg.is-win { background:linear-gradient(120deg,#fef3c7,#d1fae5); color:#065f46; }
+    .saving-app .plan-add-msg.is-win { background:linear-gradient(120deg,#fef3c7,var(--theme-soft)); color:var(--theme-deep); }
     .saving-app .plan-add-error { min-height:18px; color:#ef4444; font-size:.74rem; font-weight:650; }
     .saving-app .plan-add-actions { display:flex; gap:8px; margin-top:6px; }
     .saving-app .plan-add-actions .btn { border-radius:14px; padding:.62rem 1rem; font-weight:700; }
-    .saving-app .plan-add-actions .btn-success { flex:1; background:linear-gradient(135deg,#10b981,#059669); border:0; box-shadow:0 10px 22px -10px rgba(5,150,105,.8); }
+    .saving-app .plan-add-actions .btn-success { flex:1; background:linear-gradient(135deg,var(--theme-bright),var(--theme)); border:0; box-shadow:0 10px 22px -10px rgba(var(--theme-rgb), .8); }
     .saving-app .plan-add-actions .btn-success:disabled { opacity:.55; box-shadow:none; }
     /* Success state */
     .saving-app .plan-add-card.is-done .plan-add-form-part { display:none; }
     .saving-app .plan-add-done { display:none; text-align:center; padding:6px 0 4px; }
     .saving-app .plan-add-card.is-done .plan-add-done { display:block; animation:plan-pop .4s cubic-bezier(.2,1.3,.4,1); }
-    .saving-app .plan-add-done strong { display:block; color:#059669; font-size:2rem; font-weight:900; }
+    .saving-app .plan-add-done strong { display:block; color:var(--theme); font-size:2rem; font-weight:900; }
     .saving-app .plan-confetti { position:fixed; z-index:2100; width:8px; height:12px; border-radius:2px; pointer-events:none; animation:plan-confetti 1.3s ease-out forwards; }
     @keyframes plan-fade { from { opacity:0; } to { opacity:1; } }
     @keyframes plan-pop { from { opacity:0; transform:translateY(14px) scale(.94); } to { opacity:1; transform:none; } }
@@ -319,7 +319,7 @@
     </div>
 
     <div class="row g-3 mb-4" id="tileMenu">
-        <div class="col-6 col-lg-4"><button type="button" class="save-tile w-100 active" data-section="overview" style="--tile:#10b981" aria-pressed="true"><span class="tile-top"><span class="tile-ico"><i class="bi bi-grid-1x2"></i></span><i class="bi bi-arrow-right tile-arrow" aria-hidden="true"></i></span><span class="tile-title">Overview</span><span class="tile-sub">Your money at a glance</span><span class="tile-stat" data-tile-stat="overview"><span class="tile-stat-text">—</span></span></button></div>
+        <div class="col-6 col-lg-4"><button type="button" class="save-tile w-100 active" data-section="overview" style="--tile:var(--theme-bright)" aria-pressed="true"><span class="tile-top"><span class="tile-ico"><i class="bi bi-grid-1x2"></i></span><i class="bi bi-arrow-right tile-arrow" aria-hidden="true"></i></span><span class="tile-title">Overview</span><span class="tile-sub">Your money at a glance</span><span class="tile-stat" data-tile-stat="overview"><span class="tile-stat-text">—</span></span></button></div>
         <div class="col-6 col-lg-4"><button type="button" class="save-tile w-100" data-section="daily-saving" style="--tile:#3b82f6" aria-pressed="false"><span class="tile-top"><span class="tile-ico"><i class="bi bi-piggy-bank"></i></span><i class="bi bi-arrow-right tile-arrow" aria-hidden="true"></i></span><span class="tile-title">Daily saving</span><span class="tile-sub">Record money saved</span><span class="tile-stat" data-tile-stat="daily-saving"><span class="tile-stat-text">—</span></span></button></div>
         <div class="col-6 col-lg-4"><button type="button" class="save-tile w-100" data-section="daily-spending" style="--tile:#f59e0b" aria-pressed="false"><span class="tile-top"><span class="tile-ico"><i class="bi bi-credit-card"></i></span><i class="bi bi-arrow-right tile-arrow" aria-hidden="true"></i></span><span class="tile-title">Daily spending</span><span class="tile-sub">Track money spent</span><span class="tile-stat" data-tile-stat="daily-spending"><span class="tile-stat-text">—</span></span></button></div>
         <div class="col-6 col-lg-4"><button type="button" class="save-tile w-100" data-section="monthly" style="--tile:#8b5cf6" aria-pressed="false"><span class="tile-top"><span class="tile-ico"><i class="bi bi-calendar-month"></i></span><i class="bi bi-arrow-right tile-arrow" aria-hidden="true"></i></span><span class="tile-title">Monthly saving</span><span class="tile-sub">Set a monthly target</span><span class="tile-stat" data-tile-stat="monthly"><span class="tile-stat-text">—</span></span></button></div>
@@ -338,7 +338,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3"><div><h2 class="h5 fw-bold mb-1">Saved vs spent</h2><div class="small muted">Compare your money across time.</div></div>
                 <div class="btn-group btn-group-sm" role="group" aria-label="Chart period"><button class="btn btn-outline-secondary period-btn" data-period="7">7 days</button><button class="btn btn-outline-secondary period-btn" data-period="30">30 days</button><button class="btn btn-outline-secondary period-btn" data-period="12">12 months</button></div>
             </div>
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small mb-2"><div class="d-flex gap-3"><span><i class="legend-dot" style="background:#3b82f6;border-radius:3px"></i>Saved</span><span><i class="legend-dot" style="background:#f59e0b;border-radius:3px"></i>Spent</span><span class="muted"><i class="legend-dot" style="background:transparent;border:1.5px dashed #10b981"></i>Avg saved</span></div><div class="d-flex gap-2"><span class="net-pill pos" id="chartSumSaved">—</span><span class="net-pill zero" id="chartSumSpent">—</span></div></div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small mb-2"><div class="d-flex gap-3"><span><i class="legend-dot" style="background:#3b82f6;border-radius:3px"></i>Saved</span><span><i class="legend-dot" style="background:#f59e0b;border-radius:3px"></i>Spent</span><span class="muted"><i class="legend-dot" style="background:transparent;border:1.5px dashed var(--theme-bright)"></i>Avg saved</span></div><div class="d-flex gap-2"><span class="net-pill pos" id="chartSumSaved">—</span><span class="net-pill zero" id="chartSumSpent">—</span></div></div>
             <div class="chart-wrap"><svg id="overviewChart" role="img" aria-label="Saved and spent chart"></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
             <div class="text-end"><button class="btn btn-sm btn-outline-secondary table-toggle" id="chartTableToggle" aria-pressed="false"><i class="bi bi-table me-1"></i>Show table</button></div>
             <div class="table-responsive mt-3 d-none" id="chartTableWrap"><table class="table table-sm summary-table align-middle mb-0"><thead><tr><th>Period</th><th class="text-end">Saved</th><th class="text-end">Spent</th><th class="text-end">Net</th><th style="width:22%">Saved / spent split</th></tr></thead><tbody id="chartTable"></tbody></table></div>
@@ -395,7 +395,7 @@
             <div class="col-6 col-xl-3"><div class="month-kpi month-kpi-progress h-100"><span class="month-kpi-icon"><i class="bi bi-bar-chart-line-fill"></i></span><div class="flex-grow-1"><div class="month-kpi-label">Progress</div><div class="d-flex align-items-center justify-content-between gap-2"><div class="month-kpi-value" id="monthKpiPercent">0%</div><small class="muted" id="monthPerDay">— / day</small></div><div class="progress mt-2"><div id="monthProgress" class="progress-bar bg-success" style="width:0%"></div></div></div></div></div>
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-lg-7"><div class="monthly-chart-panel"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div class="d-flex align-items-center gap-2"><i class="bi bi-graph-up-arrow text-info fs-5"></i><div><h3 class="h6 fw-bold mb-0">Daily savings</h3><small class="muted">Track your daily saving for this month.</small></div></div><div class="d-flex gap-3 small"><span><i class="legend-dot" style="background:#10b981;border-radius:3px"></i>Saved</span><span><i class="legend-dot" style="background:transparent;border:1.5px dashed #64748b"></i>Daily target</span></div></div><span class="visually-hidden" id="monthProgressText">—</span><span class="visually-hidden" id="monthPercent">0%</span><span class="visually-hidden" id="monthLeft">—</span><div class="d-flex justify-content-end mb-1"><span class="badge rounded-pill" style="background:var(--badge-green-bg);color:var(--badge-green-text)" id="monthChartTotal">—</span></div><div class="chart-wrap"><svg id="monthChart" role="img" aria-label="Daily savings and monthly target chart"></svg></div></div></div>
+            <div class="col-lg-7"><div class="monthly-chart-panel"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><div class="d-flex align-items-center gap-2"><i class="bi bi-graph-up-arrow text-info fs-5"></i><div><h3 class="h6 fw-bold mb-0">Daily savings</h3><small class="muted">Track your daily saving for this month.</small></div></div><div class="d-flex gap-3 small"><span><i class="legend-dot" style="background:var(--theme-bright);border-radius:3px"></i>Saved</span><span><i class="legend-dot" style="background:transparent;border:1.5px dashed #64748b"></i>Daily target</span></div></div><span class="visually-hidden" id="monthProgressText">—</span><span class="visually-hidden" id="monthPercent">0%</span><span class="visually-hidden" id="monthLeft">—</span><div class="d-flex justify-content-end mb-1"><span class="badge rounded-pill" style="background:var(--badge-green-bg);color:var(--badge-green-text)" id="monthChartTotal">—</span></div><div class="chart-wrap"><svg id="monthChart" role="img" aria-label="Daily savings and monthly target chart"></svg></div></div></div>
             <div class="col-lg-5"><div class="monthly-chart-panel"><div class="d-flex justify-content-between align-items-center mb-2"><div class="d-flex align-items-center gap-2"><i class="bi bi-calendar3 text-info fs-5"></i><div><h3 class="h6 fw-bold mb-0">Weekly summary</h3><small class="muted">Your savings by week</small></div></div><span class="small text-info fw-semibold">Best week <i class="bi bi-arrow-right"></i></span></div><div class="table-responsive"><table class="table weekly-table align-middle mb-0"><thead><tr><th>Week</th><th>Date range</th><th class="text-end">Saved</th></tr></thead><tbody id="weekTable"></tbody></table></div></div></div>
         </div>
         <div class="row g-3"><div class="col-md-6"><div class="coach-card"><div class="d-flex align-items-center gap-2 mb-3"><span class="coach-icon"><i class="bi bi-lightning-charge-fill"></i></span><div><h3 class="h6 fw-bold mb-0">Monthly saving pace</h3><small class="muted">A simple daily plan for your goal.</small></div></div><div class="row g-2"><div class="col-6"><div class="coach-stat"><div class="coach-stat-label">Save each day</div><div class="coach-stat-value text-success" id="monthCoachDaily">—</div></div></div><div class="col-6"><div class="coach-stat"><div class="coach-stat-label">Weekly pace</div><div class="coach-stat-value" id="monthCoachWeekly">—</div></div></div></div><div class="small muted mt-3" id="monthCoachMessage">Set a monthly goal to get a personalized saving pace.</div></div></div><div class="col-md-6"><div class="month-bottom-card"><div class="d-flex justify-content-between align-items-center gap-2 mb-2"><div><h3 class="h6 fw-bold mb-1">Your goal progress</h3><small class="muted" id="monthBottomProgress">—</small></div><strong class="text-success" id="monthBottomPercent">0%</strong></div><div class="progress"><div id="monthBottomBar" class="progress-bar bg-success" style="width:0%"></div></div><small class="muted d-block mt-2">Still to save: <strong id="monthBottomLeft">—</strong></small></div></div></div>
@@ -424,7 +424,7 @@
         <div class="row g-3 mb-4">
             
             <div class="col-6 col-xl-3"><div class="kpi-card kpi-year h-100"><div class="kpi-head"><span class="kpi-icon"><i class="bi bi-bullseye"></i></span><span class="kpi-label">Total planned</span><span class="kpi-delta" id="planCountChip">—</span></div><div class="kpi-value" id="planTotalTarget">—</div><div class="kpi-foot"><div class="kpi-caption" id="planTotalCaption">Across all plans</div></div></div></div>
-            <div class="col-6 col-xl-3"><div class="kpi-card kpi-saved h-100"><div class="kpi-head"><span class="kpi-icon"><i class="bi bi-piggy-bank"></i></span><span class="kpi-label">Already saved</span><span class="kpi-delta" id="planSavedChip">—</span></div><div class="kpi-value" id="planTotalSaved">—</div><div class="kpi-foot"><div class="kpi-caption flex-grow-1"><span id="planSavedCaption">—</span><div class="kpi-meter"><span id="planSavedMeter" style="width:0%;background:linear-gradient(90deg,#34d399,#059669)"></span></div></div></div></div></div>
+            <div class="col-6 col-xl-3"><div class="kpi-card kpi-saved h-100"><div class="kpi-head"><span class="kpi-icon"><i class="bi bi-piggy-bank"></i></span><span class="kpi-label">Already saved</span><span class="kpi-delta" id="planSavedChip">—</span></div><div class="kpi-value" id="planTotalSaved">—</div><div class="kpi-foot"><div class="kpi-caption flex-grow-1"><span id="planSavedCaption">—</span><div class="kpi-meter"><span id="planSavedMeter" style="width:0%;background:linear-gradient(90deg,var(--theme-light),var(--theme))"></span></div></div></div></div></div>
             <div class="col-6 col-xl-3"><div class="kpi-card kpi-spent h-100"><div class="kpi-head"><span class="kpi-icon"><i class="bi bi-hourglass-split"></i></span><span class="kpi-label">Still to save</span><span class="kpi-delta" id="planLeftChip">—</span></div><div class="kpi-value" id="planTotalLeft">—</div><div class="kpi-foot"><div class="kpi-caption" id="planLeftCaption">—</div></div></div></div>
             <div class="col-6 col-xl-3"><div class="kpi-card kpi-net h-100"><div class="kpi-head"><span class="kpi-icon"><i class="bi bi-collection"></i></span><span class="kpi-label">Active plans</span><span class="kpi-delta" id="planNextChip">—</span></div><div class="kpi-value" id="planActiveCount">—</div><div class="kpi-foot"><div class="kpi-caption" id="planActiveCaption">—</div></div></div></div>
         </div>
@@ -462,7 +462,7 @@
             <div class="modal-body"><div class="row g-4">
                 <div class="col-lg-7"><label for="journalTitle" class="form-label small fw-semibold">Note title</label><input id="journalTitle" class="form-control mb-3" maxlength="100" placeholder="Monthly saving">
                     <div class="d-flex flex-wrap align-items-center gap-1 p-2 border rounded-top" style="border-color:var(--admin-border)!important;background:var(--card-muted-bg)">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-format="bold" title="Bold"><i class="bi bi-type-bold"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="italic" title="Italic"><i class="bi bi-type-italic"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="underline" title="Underline"><i class="bi bi-type-underline"></i></button><span class="vr mx-1"></span><label for="journalTextColor" class="small muted mb-0">Text color</label><input type="color" id="journalTextColor" class="form-control form-control-color" value="#15803d" title="Choose text color" aria-label="Choose text color" style="width:34px;height:32px;padding:3px"><button type="button" class="btn btn-sm btn-outline-secondary" id="applyJournalColor" title="Apply text color"><i class="bi bi-palette"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertUnorderedList" title="Bulleted list"><i class="bi bi-list-ul"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="formatBlock" data-format-value="blockquote" title="Quote"><i class="bi bi-quote"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-success" id="addJournalMedia" title="Add photos or videos"><i class="bi bi-images me-1"></i>Photo / video</button><input type="file" id="journalMediaInput" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-format="bold" title="Bold"><i class="bi bi-type-bold"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="italic" title="Italic"><i class="bi bi-type-italic"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="underline" title="Underline"><i class="bi bi-type-underline"></i></button><span class="vr mx-1"></span><label for="journalTextColor" class="small muted mb-0">Text color</label><input type="color" id="journalTextColor" class="form-control form-control-color" value="var(--theme-strong)" title="Choose text color" aria-label="Choose text color" style="width:34px;height:32px;padding:3px"><button type="button" class="btn btn-sm btn-outline-secondary" id="applyJournalColor" title="Apply text color"><i class="bi bi-palette"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertUnorderedList" title="Bulleted list"><i class="bi bi-list-ul"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="insertOrderedList" title="Numbered list"><i class="bi bi-list-ol"></i></button><button type="button" class="btn btn-sm btn-outline-secondary" data-format="formatBlock" data-format-value="blockquote" title="Quote"><i class="bi bi-quote"></i></button><span class="vr mx-1"></span><button type="button" class="btn btn-sm btn-outline-success" id="addJournalMedia" title="Add photos or videos"><i class="bi bi-images me-1"></i>Photo / video</button><input type="file" id="journalMediaInput" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime" multiple>
                     </div>
                     <div id="journalEditor" class="form-control rounded-top-0" contenteditable="true" role="textbox" aria-label="Write your note" aria-multiline="true" data-placeholder="Write your note here…" style="min-height:230px;overflow-y:auto"></div>
                     <div id="journalMediaTray" class="note-media-grid mt-2" aria-label="Attached photos and videos"></div>
@@ -1265,7 +1265,7 @@
         const max = niceCeil(fromUsd(Math.max(...data.flatMap(d => [d.saved, d.spent]), target)) * 1.1), slot = plotW / data.length; // axis in the chosen currency
         const barW = goalChart ? Math.max(4, Math.min(24, slot * .6)) : Math.max(3, Math.min(28, slot * .32)), gap = goalChart ? 0 : Math.max(1, Math.min(4, slot * .06));
         const yDisplay = value => top + plotH - value / max * plotH, yOf = usd => yDisplay(fromUsd(usd)), hOf = usd => fromUsd(usd) / max * plotH, radius = Math.min(6, barW / 2), anim = animateCharts ? 'bar-anim' : '';
-        const saved = monthly ? ['#34d399', '#059669'] : ['#60a5fa', '#2563eb'];
+        const saved = monthly ? [themeColor('--theme-light'), themeColor('--theme')] : ['#60a5fa', '#2563eb'];
         let html = `<defs><linearGradient id="${svgId}Saved" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${saved[0]}"/><stop offset="100%" stop-color="${saved[1]}"/></linearGradient><linearGradient id="${svgId}Spent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fcd34d"/><stop offset="100%" stop-color="#f97316"/></linearGradient><filter id="${svgId}Glow" x="-50%" y="-20%" width="200%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="${saved[1]}" flood-opacity=".35"/></filter></defs>`;
         for (let t = 0; t <= 4; t++) {
             const v = max * t / 4, y = yDisplay(v);
@@ -1290,7 +1290,7 @@
         });
         const refLine = (value, color, text) => { const y = yOf(value); return `<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" stroke="${color}" stroke-width="1.5" stroke-dasharray="6 5" opacity=".9"/><text x="${width - right}" y="${y - 6}" text-anchor="end" font-size="10" font-weight="700" fill="${color}" paint-order="stroke" stroke="var(--admin-surface)" stroke-width="3">${safe(text)}</text>`; };
         if (goalChart && target > 0) html += refLine(target, '#64748b', `${monthly ? 'Daily target' : 'Pace'} ${shortNumber(fromUsd(target))}`);
-        if (!goalChart) { const avg = sum(data.map(d => ({ amount:d.saved }))) / data.length; if (avg > 0) html += refLine(avg, '#10b981', `Avg ${shortNumber(fromUsd(avg))}`); }
+        if (!goalChart) { const avg = sum(data.map(d => ({ amount:d.saved }))) / data.length; if (avg > 0) html += refLine(avg, themeColor('--theme-bright'), `Avg ${shortNumber(fromUsd(avg))}`); }
         data.forEach((d, i) => { html += `<rect class="chart-hit" data-i="${i}" x="${left + slot * i}" y="${top - 6}" width="${slot}" height="${plotH + bottom + 6}" fill="transparent"/>`; });
         svg.setAttribute('viewBox', `0 0 ${width} ${height}`); svg.innerHTML = html;
         svg._chart = { data, target, goalChart, monthly, slot, left, savedColor:saved[1] };

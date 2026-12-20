@@ -151,7 +151,7 @@
                         <span class="badge bg-success-subtle text-success rounded-pill small fw-bold"
                             id="dailyChartMeta">{{ $today->format('M d, Y') }}</span>
                     </div>
-                    <div class="card-body py-4 px-4" style="background:var(--badge-success-bg);">
+                    <div class="card-body py-4 px-4" style="background:rgba(var(--theme-rgb), .06);">
                         <div id="dailyHourlyChart" class="w-100" style="height:220px;position:relative;"></div>
                     </div>
                 </div>
@@ -235,7 +235,7 @@
                         <span class="badge bg-success-subtle text-success rounded-pill small fw-bold"
                             id="monthlyChartMeta">{{ $currentMonth->format('F Y') }}</span>
                     </div>
-                    <div class="card-body py-4 px-4" style="background:var(--badge-success-bg);">
+                    <div class="card-body py-4 px-4" style="background:rgba(var(--theme-rgb), .06);">
                         <div id="monthlyDailyChart" class="w-100" style="height:200px;position:relative;"></div>
                     </div>
                 </div>
@@ -334,8 +334,8 @@
                                         {{ $threeMonthsAgo->format('M d, Y') }} - {{ $now->format('M d, Y') }}
                                 </span>
                             </div>
-                            <div class="card-body py-4 px-4 d-flex align-items-center" style="background:var(--badge-success-bg);"">
-                                <div id="revMonthlyChart" class="w-100" style="height:250px;position:relative;box-sizing:border-box;padding:14px 16px 10px;border:1px solid rgba(5,150,105,.12);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(236,253,245,.72));box-shadow:inset 0 1px 3px rgba(15,23,42,.04);"></div>
+                            <div class="card-body py-4 px-4 d-flex align-items-center" style="background:rgba(var(--theme-rgb), .06);"">
+                                <div id="revMonthlyChart" class="w-100" style="height:250px;position:relative;box-sizing:border-box;padding:14px 16px 10px;border:1px solid rgba(var(--theme-rgb), .12);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(236,253,245,.72));box-shadow:inset 0 1px 3px rgba(15,23,42,.04);"></div>
                             </div>
                         </div>
                     </div>
@@ -346,7 +346,7 @@
                                 <h5 class="fw-bold mb-0"><i
                                         class="bi bi-pie-chart text-success me-2"></i>{{ __('Revenue by Category') }}</h5>
                             </div>
-                            <div class="card-body py-4 px-4 d-flex align-items-center" style="background:var(--badge-success-bg);">
+                            <div class="card-body py-4 px-4 d-flex align-items-center" style="background:rgba(var(--theme-rgb), .06);">
                                 <div id="revCategoryBars" class="w-100"></div>
                             </div>
                         </div>
@@ -429,7 +429,7 @@
                                                 <div class="d-flex align-items-center gap-2">
                                                     <span
                                                         class="d-inline-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0"
-                                                        style="width: 32px; height: 32px; font-size: 13px; background: #059669;">
+                                                        style="width: 32px; height: 32px; font-size: 13px; background: var(--theme);">
                                                         {{ strtoupper(substr($customer['name'] ?? '?', 0, 1)) }}
                                                     </span>
                                                     <span class="fw-semibold">{{ $customer['name'] }}</span>
@@ -509,7 +509,7 @@
                         <h5 class="fw-bold mb-0"><i
                                 class="bi bi-graph-up text-success me-2"></i>{{ __('Best Sellers Chart') }}</h5>
                     </div>
-                    <div class="card-body py-4 px-4" style="background:var(--badge-success-bg);">
+                    <div class="card-body py-4 px-4" style="background:rgba(var(--theme-rgb), .06);">
                         <div id="sellersBarChart" class="w-100" style="height:220px;position:relative;"></div>
                     </div>
                 </div>
@@ -580,7 +580,7 @@
 
                 <div class="row g-3 mb-4">
                     <div class="col-sm-6 col-lg-3">
-                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--theme-bright) 0%, var(--theme) 100%);">
                             <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
                                 <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 48px; height: 48px; background: rgba(255,255,255,.2);">
                                     <i class="bi bi-percent fs-5"></i>
@@ -639,7 +639,7 @@
                             <div class="card-header bg-white py-3 rounded-4 d-flex align-items-center gap-3">
                                 <h6 class="fw-bold mb-0"><i class="bi bi-graph-up me-2"></i>{{ __('Daily Sales') }}</h6>
                                 <div class="d-flex gap-2 ms-auto">
-                                    <span class="small text-muted d-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;display:inline-block;background:#059669;"></span> {{ __('Revenue') }}</span>
+                                    <span class="small text-muted d-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;display:inline-block;background:var(--theme);"></span> {{ __('Revenue') }}</span>
                                     <span class="small text-muted d-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:2px;display:inline-block;background:#f59e0b;"></span> {{ __('Orders') }}</span>
                                 </div>
                             </div>
@@ -662,7 +662,7 @@
 
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden h-100" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%); min-height: 280px;">
+                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden h-100" style="background: linear-gradient(135deg, var(--theme-bright) 0%, var(--theme-strong) 100%); min-height: 280px;">
                             <div class="card-body d-flex flex-column h-100">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <p class="small text-uppercase fw-bold opacity-75 mb-0" style="font-size: 11px; letter-spacing: .08em;">{{ __('Promotions Created') }}</p>
@@ -712,7 +712,7 @@
                             <div class="card-body py-3 px-4">
                                 <div class="row g-3" id="promoSummary">
                                     <div class="col-3">
-                                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--theme) 0%, var(--theme-strong) 100%);">
                                             <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
                                                 <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 42px; height: 42px; background: rgba(255,255,255,.2);">
                                                     <i class="bi bi-megaphone fs-6"></i>
@@ -725,7 +725,7 @@
                                         </div>
                                     </div>
                                     <div class="col-3">
-                                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+                                        <div class="card border-0 rounded-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--theme-bright) 0%, var(--theme) 100%);">
                                             <div class="card-body d-flex align-items-center gap-3 py-3 px-4">
                                                 <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 42px; height: 42px; background: rgba(255,255,255,.2);">
                                                     <i class="bi bi-toggle-on fs-6"></i>
@@ -842,7 +842,7 @@
                                         <small class="text-muted">{{ $sr['series']['daily'] ? __('Per day') : __('Per month') }} · {{ __('the purple line is the net') }}</small>
                                     </div>
                                     <div class="ac-legend">
-                                        <span><i style="background:#10b981"></i>{{ __('Saved') }}</span>
+                                        <span><i style="background:var(--theme-bright)"></i>{{ __('Saved') }}</span>
                                         <span><i style="background:#f59e0b"></i>{{ __('Spent') }}</span>
                                         <span><i style="background:#7c3aed"></i>{{ __('Net') }}</span>
                                     </div>
@@ -1070,7 +1070,7 @@
                         @include('admin.partials.export-dropdown', ['exportRoute' => route('admin.export.purchase-spending')])
                     </div>
                     <div class="card-body py-4 px-4">
-                        <div class="ac-legend mb-2"><span><i style="background:#059669"></i>{{ __('Purchases') }} <b>${{ number_format($purchaseChartTotals->sum(), 2) }}</b></span><span>{{ __('Avg') }} <b>${{ number_format($purchaseChartTotals->avg() ?? 0, 2) }}</b> / {{ __('month') }}</span></div>
+                        <div class="ac-legend mb-2"><span><i style="background:var(--theme)"></i>{{ __('Purchases') }} <b>${{ number_format($purchaseChartTotals->sum(), 2) }}</b></span><span>{{ __('Avg') }} <b>${{ number_format($purchaseChartTotals->avg() ?? 0, 2) }}</b> / {{ __('month') }}</span></div>
                         <div id="reportPurchaseChart" style="height: 230px;"></div>
                     </div>
                 </div>
@@ -1223,26 +1223,26 @@
     .saving-cur input { position: absolute; opacity: 0; pointer-events: none; }
     .saving-cur label { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 62px; padding: 5px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: var(--admin-text-muted); cursor: pointer; transition: all .2s ease; }
     .saving-cur label b { font-size: .95rem; line-height: 1; }
-    .saving-cur input:checked + label { color: #fff; background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 4px 10px -4px rgba(4, 120, 87, .6); }
-    .saving-cur input:focus-visible + label { outline: 2px solid #10b981; outline-offset: 2px; }
+    .saving-cur input:checked + label { color: #fff; background: linear-gradient(135deg, var(--theme-bright), var(--theme-strong)); box-shadow: 0 4px 10px -4px rgba(var(--theme-rgb), .6); }
+    .saving-cur input:focus-visible + label { outline: 2px solid var(--theme-bright); outline-offset: 2px; }
     .saving-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .saving-mini > div { display: grid; padding: 10px 12px; border-radius: 12px; background: var(--card-muted-bg); border: 1px solid var(--admin-border); }
     .saving-mini small { color: var(--admin-text-muted); font-size: .7rem; font-weight: 700; }
     .saving-mini strong { font-size: 1.05rem; }
-    .saving-mini span { color: #059669; font-size: .78rem; font-weight: 700; }
+    .saving-mini span { color: var(--theme); font-size: .78rem; font-weight: 700; }
     .saving-cat, .saving-goal, .saving-plan { margin-bottom: 14px; }
     .saving-plan { padding-bottom: 12px; border-bottom: 1px dashed var(--admin-border); }
     .saving-plan:last-child { border-bottom: 0; padding-bottom: 0; }
     .saving-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 3px; }
     .saving-track { height: 7px; border-radius: 99px; background: var(--card-muted-bg); overflow: hidden; }
     .saving-track--lg { height: 9px; }
-    .saving-track > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34d399, #059669); transition: width .6s ease; }
+    .saving-track > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--theme-light), var(--theme)); transition: width .6s ease; }
     .saving-mix { display: flex; gap: 2px; height: 9px; border-radius: 99px; overflow: hidden; background: var(--card-muted-bg); }
     .saving-pill { flex: none; padding: 3px 9px; border-radius: 999px; background: #fce7f3; color: #be185d; font-size: .75rem; font-weight: 800; }
-    .saving-pill.is-done { background: #d1fae5; color: #047857; }
+    .saving-pill.is-done { background: var(--theme-soft); color: var(--theme-strong); }
     .saving-table th { font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--admin-text-muted); }
     .saving-amt { display: inline-block; padding: 4px 9px; border-radius: 9px; font-weight: 800; font-size: .85rem; }
-    .saving-amt.saved { background: #d1fae5; color: #047857; }
+    .saving-amt.saved { background: var(--theme-soft); color: var(--theme-strong); }
     .saving-amt.spent { background: #fef3c7; color: #b45309; }
 </style>
 @endpush
@@ -1260,7 +1260,7 @@
                 labels: s.labels,
                 emptyText: @json(__('No saving or spending in this period')),
                 series: [
-                    { name: @json(__('Saved')), values: srConv(s.saved), color: '#10b981', format: srFmt },
+                    { name: @json(__('Saved')), values: srConv(s.saved), color: themeColor('--theme-bright'), format: srFmt },
                     { name: @json(__('Spent')), values: srConv(s.spent), color: '#f59e0b', format: srFmt }
                 ],
                 line: { name: @json(__('Net')), values: srConv(s.net), color: '#7c3aed', format: srFmt },
@@ -1278,7 +1278,7 @@
             AppCharts.bars('reportPurchaseChart', {
                 labels: @json($purchaseChartMonths),
                 emptyText: @json(__('No purchases in this period')),
-                series: [{ name: @json(__('Purchases')), values: @json($purchaseChartTotals), color: '#059669', format: 'money' }]
+                series: [{ name: @json(__('Purchases')), values: @json($purchaseChartTotals), color: themeColor('--theme'), format: 'money' }]
             });
         });
         (function() {
@@ -1345,7 +1345,7 @@
                     series: [{
                         name: money ? @json(__('Revenue')) : @json(__('Orders')),
                         values: items.map(function(it) { return it[vk] || 0; }),
-                        color: color === 'c' ? '#06b6d4' : '#10b981',
+                        color: color === 'c' ? '#06b6d4' : themeColor('--theme-bright'),
                         format: money ? 'money' : 'number'
                     }]
                 });
@@ -1361,7 +1361,7 @@
                     labels: items.map(function(it) { return it[lk] != null ? String(it[lk]) : ''; }),
                     rotateLabels: items.length > 6,
                     emptyText: @json(__('No products sold in this period')),
-                    series: [{ name: @json(__('Units sold')), values: items.map(function(it) { return it[vk] || 0; }), color: '#059669', format: 'number' }]
+                    series: [{ name: @json(__('Units sold')), values: items.map(function(it) { return it[vk] || 0; }), color: themeColor('--theme'), format: 'number' }]
                 });
             }
 
@@ -1393,7 +1393,7 @@
                 el.innerHTML = items.map(function(c, i) {
                     var inl = (c.name || '?')[0].toUpperCase();
                     return '<tr><td class="px-4 py-3 fw-bold text-muted">' + (i + 1) +
-                        '</td><td class="px-4 py-3"><div class="d-flex align-items-center gap-2"><span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0" style="width:32px;height:32px;font-size:13px;background:#059669;">' +
+                        '</td><td class="px-4 py-3"><div class="d-flex align-items-center gap-2"><span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0" style="width:32px;height:32px;font-size:13px;background:var(--theme);">' +
                         inl + '</span><span class="fw-semibold">' + (c.name || '') +
                         '</span></div></td><td class="px-4 py-3 text-muted">' + (c.email || '-') +
                         '</td><td class="px-4 py-3"><span class="badge bg-light text-dark rounded-pill">' + (c
@@ -1664,7 +1664,7 @@
                     labels: items.map(function(d) { return d[lk] || ''; }),
                     emptyText: @json(__('No sales in this period')),
                     series: [
-                        { name: @json(__('Revenue')), values: items.map(function(d) { return d.revenue || 0; }), color: '#059669', format: 'money' },
+                        { name: @json(__('Revenue')), values: items.map(function(d) { return d.revenue || 0; }), color: themeColor('--theme'), format: 'money' },
                         { name: @json(__('Orders')), values: items.map(function(d) { return d.orders || 0; }), color: '#f59e0b', format: 'number', axis: 'right', dashed: true }
                     ]
                 });
@@ -1688,7 +1688,7 @@
                             tEl.innerHTML = '<p class="text-muted text-center py-4 mb-0">No data</p>';
                         } else {
                             var total = tb.reduce(function(acc, t) { return acc + (t.count || 0); }, 0);
-                            var colors = ['#059669', '#d97706'];
+                            var colors = [themeColor('--theme'), '#d97706'];
                             var labels = { percentage: 'Percentage', fixed: 'Fixed' };
                             var cx = 130, cy = 130, r2 = 100, ir = 50;
                             var angle = -Math.PI / 2;
@@ -1704,7 +1704,7 @@
                                 var d = 'M' + cx + ',' + cy + ' L' + x1 + ',' + y1 + ' A' + r2 + ',' + r2 + ' 0 ' + large + ' 1 ' + x2 + ',' + y2 + ' Z';
                                 svg += '<path d="' + d + '" fill="' + colors[i % colors.length] + '" stroke="#d97706" stroke-width="3"/>';
                             });
-                            svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ir + '" fill="#059669" stroke="#e2e" stroke-width="2"/>';
+                            svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + ir + '" fill="' + themeColor('--theme') + '" stroke="#e2e" stroke-width="2"/>';
                             svg += '</svg>';
                             var legend = '<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px;">';
                             tb.forEach(function(t, i) {

@@ -6,9 +6,11 @@
     <title>Access Denied</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {{-- Theme shades from Settings → System Colors --}}
+    <style>:root { @foreach (\App\Support\ThemeSettings::shades() as $k => $v){{ $k }}: {{ $v }}; @endforeach }</style>
     <style>
         body {
-            background: #f0fdf4;
+            background: color-mix(in srgb, var(--theme) 6%, #fff);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -63,7 +65,7 @@
             letter-spacing: 0.02em;
         }
         .btn-back {
-            background: #059669;
+            background: var(--theme);
             color: #fff;
             border: none;
             padding: 0.7rem 2rem;
@@ -77,7 +79,7 @@
             transition: all 0.15s;
         }
         .btn-back:hover {
-            background: #047857;
+            background: var(--theme-strong);
             color: #fff;
             transform: translateY(-1px);
         }

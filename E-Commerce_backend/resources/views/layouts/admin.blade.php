@@ -25,6 +25,14 @@
         html[data-theme="dark"] { background: #0f172a; }
     </style>
 
+    {{-- Resolve a theme CSS variable to a real color (for charts/SVG attributes) --}}
+    <script>
+        window.themeColor = function(name, fallback) {
+            var v = getComputedStyle(document.documentElement).getPropertyValue(name || '--theme').trim();
+            return v || fallback || '#059669';
+        };
+    </script>
+
     @include('partials.assets')
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -43,6 +51,17 @@
             --admin-primary-light: #ecfdf5;
             --admin-primary-dark: #047857;
             --admin-bg: #f0fdf4;
+
+            /* Theme shades (same in light & dark). Overridden by Settings → System Colors. */
+            --theme: #059669;
+            --theme-rgb: 5, 150, 105;
+            --theme-strong: #047857;
+            --theme-deep: #064e3b;
+            --theme-bright: #10b981;
+            --theme-light: #34d399;
+            --theme-pale: #6ee7b7;
+            --theme-softer: #a7f3d0;
+            --theme-soft: #d1fae5;
             --admin-surface: #ffffff;
             --admin-text: #1e293b;
             --admin-text-muted: #64748b;
@@ -337,7 +356,7 @@
             background: var(--admin-primary-light);
             border-style: solid;
             transform: scale(1.01);
-            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.15);
+            box-shadow: 0 4px 16px rgba(var(--theme-rgb), 0.15);
         }
 
         .drop-zone.has-image {
@@ -419,9 +438,98 @@
             border-color: var(--admin-border);
         }
 
+        /* ─── Theme color on shared Bootstrap components ─── */
+        :root,
+        [data-bs-theme="light"],
+        [data-bs-theme="dark"] {
+            --bs-link-color: var(--theme);
+            --bs-link-color-rgb: var(--theme-rgb);
+            --bs-link-hover-color: var(--theme-strong);
+            --bs-link-hover-color-rgb: var(--theme-rgb);
+        }
+
+        .btn-success,
+        .btn-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-active-color: #fff;
+            --bs-btn-bg: var(--theme);
+            --bs-btn-border-color: var(--theme);
+            --bs-btn-hover-bg: var(--theme-strong);
+            --bs-btn-hover-border-color: var(--theme-strong);
+            --bs-btn-active-bg: var(--theme-strong);
+            --bs-btn-active-border-color: var(--theme-strong);
+            --bs-btn-disabled-bg: var(--theme);
+            --bs-btn-disabled-border-color: var(--theme);
+            --bs-btn-focus-shadow-rgb: var(--theme-rgb);
+        }
+
+        .btn-outline-success,
+        .btn-outline-primary {
+            --bs-btn-color: var(--admin-primary);
+            --bs-btn-border-color: var(--admin-primary);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: var(--theme);
+            --bs-btn-hover-border-color: var(--theme);
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: var(--theme-strong);
+            --bs-btn-active-border-color: var(--theme-strong);
+            --bs-btn-focus-shadow-rgb: var(--theme-rgb);
+        }
+
+        /* Decorative icons, spinners and avatars (status text like profit/loss keeps its meaning colors) */
+        .bi.text-success:not(.bi-file-earmark-excel),
+        .bi.text-primary:not(.bi-file-earmark-word),
+        .spinner-border.text-success,
+        .text-theme {
+            color: var(--admin-primary) !important;
+        }
+
+        .rounded-circle.bg-success {
+            background-color: var(--theme) !important;
+        }
+
+        .rounded-circle.bg-success.bg-opacity-10 {
+            background-color: rgba(var(--theme-rgb), .12) !important;
+        }
+
+        .border-theme {
+            border-color: var(--admin-primary) !important;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--theme);
+            border-color: var(--theme);
+        }
+
+        .form-check-input:focus,
+        .form-control:focus,
+        .form-select:focus {
+            border-color: rgba(var(--theme-rgb), .6);
+            box-shadow: 0 0 0 .25rem rgba(var(--theme-rgb), .18);
+        }
+
+        .page-item.active .page-link {
+            background-color: var(--theme);
+            border-color: var(--theme);
+        }
+
         .badge.bg-success-subtle {
             background-color: var(--admin-primary-light) !important;
             color: var(--admin-primary) !important;
+        }
+
+        /* Solid count badges */
+        .badge.bg-success:not(.status-ok),
+        .badge.text-bg-success:not(.status-ok) {
+            background-color: var(--theme) !important;
+            color: #fff !important;
+        }
+
+        /* Status badges that mean "good" (In stock, Active, Delivered…) stay green whatever the theme */
+        .badge.bg-success-subtle.status-ok {
+            background-color: var(--badge-success-bg) !important;
+            color: var(--badge-success-text) !important;
         }
 
         [data-theme="dark"] .table-hover tbody tr:hover {
@@ -488,12 +596,16 @@
             }
         }
     </style>
+
+    {{-- System-wide theme color chosen in Settings → System Colors --}}
+    <style id="systemThemeCss">{!! \App\Support\ThemeSettings::css() !!}</style>
 </head>
 
 <body>
     <div class="app-wrapper">
         {{-- TOP NAVBAR --}}
         <nav class="app-navbar navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3">
+            @include('partials.christmas-navbar')
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-2">
                     <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse"
@@ -548,23 +660,23 @@
                     <a href="{{ route('admin.profile') }}" class="d-flex align-items-center gap-2 text-decoration-none">
                         @if (auth()->user()->image_url)
                             <img src="{{ asset('storage/' . auth()->user()->image_url) }}" alt="Avatar"
-                                class="rounded-circle shadow-sm flex-shrink-0 border border-2 border-success"
+                                class="rounded-circle shadow-sm flex-shrink-0 border border-2 border-theme"
                                 style="width: 36px; height: 36px; object-fit: cover;">
                         @else
                             <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold text-uppercase shadow-sm flex-shrink-0"
-                                style="width: 36px; height: 36px; font-size: 13px; background: var(--admin-primary);">
+                                style="width: 36px; height: 36px; font-size: 13px; background: var(--theme);">
                                 {{ substr(auth()->user()->name ?? 'A', 0, 2) }}
                             </div>
                         @endif
                         <div class="d-none d-md-block lh-1">
                             <div class="fw-bold text-dark small">{{ auth()->user()->name ?? 'Administrator' }}
                             </div>
-                            <div class="text-success" style="font-size: 10px; letter-spacing: 0.05em;">{{ ucfirst(auth()->user()->role) }}</div>
+                            <div class="text-theme" style="font-size: 10px; letter-spacing: 0.05em;">{{ ucfirst(auth()->user()->role) }}</div>
                         </div>
                     </a>
                     <button type="button" class="btn btn-sm fw-semibold text-white border-0 px-3"
                         data-bs-toggle="modal" data-bs-target="#logoutModal"
-                        style="background: var(--admin-primary);">
+                        style="background: var(--theme);">
                         <i class="bi bi-box-arrow-right me-1"></i>Sign Out
                     </button>
                 </div>

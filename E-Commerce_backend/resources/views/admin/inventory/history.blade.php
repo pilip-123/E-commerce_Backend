@@ -80,7 +80,7 @@
                                 <td class="px-4 py-3">
                                     @php
                                         $typeBadges = [
-                                            'stock_in' => ['bg-success-subtle text-success-emphasis', 'Stock In'],
+                                            'stock_in' => ['bg-success-subtle text-success-emphasis status-ok', 'Stock In'],
                                             'stock_out' => ['bg-danger-subtle text-danger-emphasis', 'Stock Out'],
                                             'transfer_out' => ['bg-info-subtle text-info-emphasis', 'Transfer Out'],
                                             'transfer_in' => ['bg-info-subtle text-info-emphasis', 'Transfer In'],

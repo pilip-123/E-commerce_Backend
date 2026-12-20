@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ __('Receipt') }} #{{ $order->id }}</title>
+    {{-- Theme shades from Settings → System Colors --}}
+    <style>:root { @foreach (\App\Support\ThemeSettings::shades() as $k => $v){{ $k }}: {{ $v }}; @endforeach }</style>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f1f5f9; padding: 24px; color: #1e293b; }
         .receipt-wrap { max-width: 720px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,.08); overflow: hidden; }
-        .receipt-header { background: linear-gradient(135deg, #059669, #047857); padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; }
+        .receipt-header { background: linear-gradient(135deg, var(--theme), var(--theme-strong)); padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; }
         .receipt-header .shop-info { display: flex; align-items: center; gap: 14px; }
         .receipt-header .shop-info img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.3); }
         .receipt-header .shop-info h2 { color: #fff; font-size: 1.3rem; font-weight: 800; }
@@ -29,7 +31,7 @@
         tbody td:nth-child(3) { text-align: center; }
         tbody td .product-img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
         tfoot td { padding: 10px 0; font-size: .85rem; }
-        tfoot .total-row td { font-size: 1.05rem; font-weight: 800; color: #059669; padding-top: 14px; border-top: 2px solid #059669; }
+        tfoot .total-row td { font-size: 1.05rem; font-weight: 800; color: var(--theme); padding-top: 14px; border-top: 2px solid var(--theme); }
         tfoot td:last-child { text-align: right; }
         @media print {
             body { background: #fff; padding: 0; }
@@ -151,7 +153,7 @@
             </div>
 
             <div style="text-align:center;margin-top:16px;" class="no-print">
-                <button onclick="window.print()" style="padding:10px 32px;border:0;border-radius:8px;background:#059669;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;">{{ __('Print Receipt') }}</button>
+                <button onclick="window.print()" style="padding:10px 32px;border:0;border-radius:8px;background:var(--theme);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;">{{ __('Print Receipt') }}</button>
                 <a href="{{ route('admin.orders.index') }}" style="display:inline-block;margin-left:8px;padding:10px 32px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:.85rem;font-weight:600;text-decoration:none;">{{ __('Back') }}</a>
             </div>
         </div>

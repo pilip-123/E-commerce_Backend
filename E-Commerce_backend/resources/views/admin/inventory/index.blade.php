@@ -197,7 +197,7 @@
                                     @elseif ($product->stock <= 10)
                                         <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2">{{ __('Low Stock') }}</span>
                                     @else
-                                        <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">{{ __('In Stock') }}</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis status-ok px-3 py-2">{{ __('In Stock') }}</span>
                                     @endif
                                 </td>
                             </tr>

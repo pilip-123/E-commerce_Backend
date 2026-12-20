@@ -94,7 +94,7 @@
                                         @if ($supplier->image)
                                             <img src="{{ asset('storage/' . $supplier->image) }}" alt="{{ $supplier->name }}" class="rounded-circle object-fit-cover flex-shrink-0" style="width: 36px; height: 36px;">
                                         @else
-                                            <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0" style="width: 36px; height: 36px; font-size: 13px; background: var(--admin-primary);">
+                                            <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0" style="width: 36px; height: 36px; font-size: 13px; background: var(--theme);">
                                                 {{ strtoupper(substr($supplier->name, 0, 1)) }}
                                             </div>
                                         @endif

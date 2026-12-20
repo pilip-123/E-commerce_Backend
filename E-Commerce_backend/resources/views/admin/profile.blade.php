@@ -5,9 +5,10 @@
 @section('content')
 <style>
 .profile-page {
-  --accent: #16a34a;
-  --accent-soft: rgba(34, 197, 94, 0.08);
-  --accent-light: #f0fdf4;
+  /* Follows the system theme color (Settings → System Colors) */
+  --accent: var(--admin-primary);
+  --accent-soft: color-mix(in srgb, var(--admin-primary) 8%, transparent);
+  --accent-light: color-mix(in srgb, var(--admin-primary) 6%, var(--admin-surface));
   --bg: #f8fff9;
   --radius: 16px;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -16,9 +17,7 @@
 }
 
 [data-theme="dark"] .profile-page {
-  --accent: #34d399;
-  --accent-soft: rgba(52, 211, 153, 0.12);
-  --accent-light: rgba(52, 211, 153, 0.06);
+  --accent-soft: color-mix(in srgb, var(--admin-primary) 12%, transparent);
   --bg: #0f172a;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
@@ -28,7 +27,11 @@
   height: 200px;
   border-radius: var(--radius) var(--radius) 0 0;
   overflow: hidden;
-  background: linear-gradient(135deg, #bbf7d0 0%, #86efac 50%, #4ade80 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--admin-primary) 30%, #fff) 0%, color-mix(in srgb, var(--admin-primary) 50%, #fff) 50%, color-mix(in srgb, var(--admin-primary) 75%, #fff) 100%);
+}
+
+[data-theme="dark"] .cover-banner {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme) 22%, #0f172a) 0%, color-mix(in srgb, var(--theme) 45%, #0f172a) 55%, color-mix(in srgb, var(--theme) 70%, #0f172a) 100%);
 }
 
 .profile-bar {
@@ -73,7 +76,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent), #22c55e);
+  background: linear-gradient(135deg, var(--accent), var(--admin-primary-dark));
   color: #fff;
   font-size: 2rem;
   font-weight: 700;
@@ -108,7 +111,7 @@
   padding: 10px 22px;
   border: 0;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--theme);
   color: #fff;
   font-weight: 600;
   font-size: 0.88rem;
@@ -178,7 +181,7 @@
 
 .tab-btn:hover {
   color: var(--accent);
-  background: rgba(34, 197, 94, 0.04);
+  background: rgba(var(--theme-rgb), 0.04);
 }
 
 .tab-btn.active {
@@ -355,7 +358,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--accent), #22c55e);
+  background: linear-gradient(135deg, var(--accent), var(--theme-bright));
   color: #fff;
   font-weight: 700;
   font-size: 1.3rem;
@@ -499,6 +502,455 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--admin-text);
+}
+
+/* ─── System Colors ─── */
+.color-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+
+.swatch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.swatch {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--admin-surface);
+  box-shadow: 0 0 0 2px var(--admin-border);
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  padding: 0;
+}
+
+.swatch:hover { transform: scale(1.1); }
+
+.swatch.active {
+  box-shadow: 0 0 0 2px var(--admin-text);
+}
+
+.swatch.active::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+.custom-color-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+  color: var(--admin-text-muted);
+}
+
+.color-input {
+  width: 42px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  cursor: pointer;
+}
+
+.color-hex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--admin-text);
+}
+
+.light-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.light-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--admin-border);
+  border-radius: 999px;
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.light-preset:hover,
+.light-preset.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.light-preset .dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.light-preset .dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .15);
+}
+
+.light-pickers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.light-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--admin-text-muted);
+}
+
+.light-picker .bulb-preview {
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: 0 2px 8px 2px currentColor;
+  outline: 1px solid rgba(15, 23, 42, .18);
+  outline-offset: -1px;
+  animation: xm-glow 1.6s ease-in-out infinite;
+}
+
+.light-picker:nth-child(2) .bulb-preview { animation-delay: .3s; }
+.light-picker:nth-child(3) .bulb-preview { animation-delay: .6s; }
+.light-picker:nth-child(4) .bulb-preview { animation-delay: .9s; }
+.light-picker:nth-child(5) .bulb-preview { animation-delay: 1.2s; }
+
+.color-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ─── Snow in the theme setting cards ─── */
+.snowy-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.snowy-card > :not(.card-snow) {
+  position: relative;
+  z-index: 1;
+}
+
+.card-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.card-snow span {
+  position: absolute;
+  top: -14px;
+  line-height: 1;
+  color: #93c5fd;
+  opacity: .75;
+  text-shadow: 0 0 3px rgba(59, 130, 246, .3);
+  animation: card-snow-fall linear infinite;
+}
+
+[data-theme="dark"] .card-snow span {
+  color: #fff;
+  opacity: .55;
+  text-shadow: 0 0 4px rgba(255, 255, 255, .5);
+}
+
+@keyframes card-snow-fall {
+  0%   { top: -14px;              transform: translateX(0) rotate(0deg); }
+  50%  {                          transform: translateX(var(--drift, 10px)) rotate(180deg); }
+  100% { top: calc(100% + 14px);  transform: translateX(0) rotate(360deg); }
+}
+
+/* ─── Reset-to-default popup ─── */
+.reset-modal {
+  --accent: var(--admin-primary);
+  --accent-soft: color-mix(in srgb, var(--admin-primary) 10%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.reset-modal[hidden] { display: none; }
+
+.reset-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.reset-modal__dialog {
+  position: relative;
+  width: min(430px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--admin-surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  transform: scale(.7) translateY(30px);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s ease;
+}
+
+.reset-modal.is-open .reset-modal__backdrop { opacity: 1; }
+.reset-modal.is-open .reset-modal__dialog { transform: none; opacity: 1; }
+
+.reset-modal__x {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s, transform .2s;
+}
+
+.reset-modal__x:hover { background: rgba(255, 255, 255, .35); transform: rotate(90deg); }
+
+.reset-modal__header {
+  position: relative;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .18), transparent 45%),
+    linear-gradient(135deg, #b91c1c 0%, #7f1d1d 45%, #14532d 100%);
+}
+
+.reset-modal__header .card-snow span { color: #fff; opacity: .8; text-shadow: 0 0 4px rgba(255, 255, 255, .7); }
+
+.reset-gift { position: relative; z-index: 1; animation: reset-gift-wiggle 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.reset-gift-lid { transform-box: fill-box; transform-origin: 50% 100%; animation: reset-lid-pop 2.4s ease-in-out infinite; }
+.reset-gift-spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: reset-spark 2.4s ease-out infinite; }
+.reset-gift-spark:nth-of-type(2) { animation-delay: .1s; }
+.reset-gift-spark:nth-of-type(3) { animation-delay: .2s; }
+
+@keyframes reset-gift-wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  65% { transform: rotate(-8deg); }
+  70% { transform: rotate(8deg); }
+  75% { transform: rotate(-5deg); }
+  80% { transform: rotate(4deg); }
+  85% { transform: rotate(0); }
+}
+@keyframes reset-lid-pop {
+  0%, 20%, 50%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-12px) rotate(-12deg); }
+  40% { transform: translateY(-6px) rotate(-6deg); }
+}
+@keyframes reset-spark {
+  0%, 22% { opacity: 0; transform: scale(.2); }
+  30%     { opacity: 1; transform: scale(1.2); }
+  48%     { opacity: 0; transform: scale(.6) translateY(-6px); }
+  100%    { opacity: 0; }
+}
+
+.reset-modal__bulbs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 14px;
+  border-top: 1px solid rgba(255, 255, 255, .35);
+}
+
+.reset-modal__bulbs i {
+  width: 7px;
+  height: 11px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 2px 8px 1px var(--c);
+  animation: reset-bulb 1.4s ease-in-out infinite;
+}
+.reset-modal__bulbs i:nth-child(even) { margin-top: 4px; }
+.reset-modal__bulbs i:nth-child(5n+2) { animation-delay: .28s; }
+.reset-modal__bulbs i:nth-child(5n+3) { animation-delay: .56s; }
+.reset-modal__bulbs i:nth-child(5n+4) { animation-delay: .84s; }
+.reset-modal__bulbs i:nth-child(5n+5) { animation-delay: 1.12s; }
+
+@keyframes reset-bulb {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; box-shadow: none; }
+}
+
+.reset-modal__body { padding: 22px 24px 24px; text-align: center; }
+
+.reset-modal__body h4 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--admin-text);
+}
+
+.reset-modal__body p {
+  margin: 0 0 18px;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--admin-text-muted);
+}
+
+.reset-compare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--admin-primary) 6%, var(--admin-surface));
+  border: 1px dashed var(--admin-border);
+}
+
+.reset-compare__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.reset-compare__label {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+
+.reset-compare__swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid var(--admin-surface);
+  box-shadow: 0 0 0 2px var(--admin-border), 0 4px 10px rgba(0, 0, 0, .12);
+}
+
+.reset-compare__bulbs { display: flex; gap: 4px; }
+.reset-compare__bulbs i {
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 1px 5px var(--c);
+}
+
+.reset-compare__arrow {
+  font-size: 1.4rem;
+  color: var(--accent);
+  animation: reset-arrow 1.2s ease-in-out infinite;
+}
+@keyframes reset-arrow {
+  0%, 100% { transform: translateX(-3px); }
+  50%      { transform: translateX(4px); }
+}
+
+.reset-modal__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.reset-modal__actions .btn-accent-ghost { border: 1.5px solid var(--admin-border); padding: 9px 18px; }
+.reset-modal__actions .btn-accent { background: linear-gradient(135deg, #dc2626, #b91c1c); padding: 10px 22px; }
+.reset-modal__actions .btn-accent:disabled { opacity: .7; cursor: wait; transform: none; }
+
+.reset-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: reset-spin .7s linear infinite;
+}
+@keyframes reset-spin { to { transform: rotate(360deg); } }
+
+/* Success state */
+.reset-modal__done { display: none; padding: 26px 24px 30px; text-align: center; }
+.reset-modal.is-done .reset-modal__body { display: none; }
+.reset-modal.is-done .reset-modal__done { display: block; }
+.reset-modal.is-done .reset-gift { display: none; }
+
+.reset-done-check {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  color: #16a34a;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 900;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+  animation: reset-check-pop .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.reset-modal.is-done .reset-done-check { display: flex; }
+@keyframes reset-check-pop {
+  from { transform: scale(0) rotate(-90deg); }
+  to   { transform: scale(1) rotate(0); }
+}
+
+.reset-modal__done h4 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; color: var(--admin-text); }
+.reset-modal__done p  { margin: 0; font-size: .88rem; color: var(--admin-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-snow { display: none; }
+  .reset-modal *, .reset-modal__dialog { animation: none !important; transition: none !important; }
 }
 
 @media (max-width: 860px) {
@@ -762,7 +1214,8 @@
           </div>
 
           {{-- Theme Controls --}}
-          <div class="card-custom">
+          <div class="card-custom snowy-card">
+            @include('admin.partials.card-snow', ['count' => 12])
             <h3 class="card-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
               {{ __('Theme') }}
@@ -780,6 +1233,139 @@
               </button>
             </div>
           </div>
+
+          {{-- System Colors (admins only, applies to every user) --}}
+          @if ($user->isAdmin())
+            @php
+              $themePrimary = \App\Support\ThemeSettings::primary();
+              $lightColors = \App\Support\ThemeSettings::lightColors();
+            @endphp
+            <div class="card-custom snowy-card" id="systemColorsCard">
+              @include('admin.partials.card-snow', ['count' => 26])
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg>
+                {{ __('System Colors') }}
+              </h3>
+              <p class="card-text">{{ __('Customize the colors of the whole admin panel and the Christmas lights. Changes preview instantly and apply to every user once saved.') }}</p>
+
+              {{-- Theme color --}}
+              <div class="color-section-label">{{ __('Theme color') }}</div>
+              <div class="swatch-grid">
+                @foreach (\App\Support\ThemeSettings::THEME_PRESETS as $key => [$label, $hex])
+                  <button type="button" class="swatch theme-swatch {{ $hex === $themePrimary ? 'active' : '' }}"
+                    data-color="{{ $hex }}" title="{{ __($label) }}" aria-label="{{ __($label) }}"
+                    style="background: {{ $hex }};"></button>
+                @endforeach
+              </div>
+              <div class="custom-color-row">
+                <input type="color" id="themeColorInput" class="color-input" value="{{ $themePrimary }}" aria-label="{{ __('Custom theme color') }}">
+                <span>{{ __('Custom color') }}</span>
+                <span class="color-hex" id="themeColorHex">{{ $themePrimary }}</span>
+              </div>
+
+              {{-- Christmas lights --}}
+              <div class="color-section-label">🎄 {{ __('Christmas lights') }}</div>
+              <div class="light-presets">
+                @foreach (\App\Support\ThemeSettings::LIGHT_PRESETS as $key => [$label, $colors])
+                  <button type="button" class="light-preset {{ $colors === $lightColors ? 'active' : '' }}" data-colors="{{ implode(',', $colors) }}">
+                    <span class="dots">@foreach ($colors as $c)<i style="background: {{ $c }};"></i>@endforeach</span>
+                    {{ __($label) }}
+                  </button>
+                @endforeach
+                <button type="button" class="light-preset" id="lightsMatchTheme">
+                  <span class="dots"><i class="match-dot"></i><i class="match-dot"></i><i class="match-dot"></i></span>
+                  {{ __('Match theme') }}
+                </button>
+              </div>
+              <div class="light-pickers">
+                @foreach ($lightColors as $i => $c)
+                  <label class="light-picker">
+                    <span class="bulb-preview" style="background: {{ $c }}; color: {{ $c }};"></span>
+                    <input type="color" class="color-input light-color-input" data-index="{{ $i }}" value="{{ $c }}" aria-label="{{ __('Bulb color') }} {{ $i + 1 }}">
+                    {{ __('Bulb') }} {{ $i + 1 }}
+                  </label>
+                @endforeach
+              </div>
+
+              <div class="color-actions">
+                <button type="button" class="btn-accent btn-accent-sm" id="saveSystemColors">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  {{ __('Save for everyone') }}
+                </button>
+                <button type="button" class="btn-accent-ghost btn-accent-ghost-sm" id="resetSystemColors">{{ __('Reset to defaults') }}</button>
+              </div>
+              <div id="colorsFeedback" class="form-success d-none" style="padding:6px 12px;font-size:0.8rem;"></div>
+            </div>
+
+            {{-- Reset-to-default popup (moved to <body> by JS) --}}
+            @php $defaultLights = \App\Support\ThemeSettings::LIGHT_PRESETS['classic'][1]; @endphp
+            <div class="reset-modal" id="resetColorsModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
+              <div class="reset-modal__backdrop" data-reset-close></div>
+              <div class="reset-modal__dialog">
+                <button type="button" class="reset-modal__x" data-reset-close aria-label="{{ __('Close') }}">×</button>
+
+                <div class="reset-modal__header">
+                  @include('admin.partials.card-snow', ['count' => 16])
+
+                  <svg class="reset-gift" width="70" height="70" viewBox="0 0 60 60" aria-hidden="true">
+                    <text class="reset-gift-spark" x="6" y="18" font-size="10" fill="#fde047">✦</text>
+                    <text class="reset-gift-spark" x="46" y="14" font-size="8" fill="#fff">✦</text>
+                    <text class="reset-gift-spark" x="50" y="30" font-size="7" fill="#fde047">✦</text>
+                    <rect x="10" y="27" width="40" height="29" rx="3" fill="#16a34a" />
+                    <rect x="10" y="27" width="40" height="5" fill="#15803d" />
+                    <rect x="27" y="27" width="6" height="29" fill="#facc15" />
+                    <g class="reset-gift-lid">
+                      <rect x="7" y="19" width="46" height="10" rx="2.5" fill="#22c55e" />
+                      <rect x="27" y="19" width="6" height="10" fill="#fde047" />
+                      <path d="M30 19 C22 8 14 12 20 18 Z" fill="#facc15" stroke="#eab308" stroke-width="1" />
+                      <path d="M30 19 C38 8 46 12 40 18 Z" fill="#facc15" stroke="#eab308" stroke-width="1" />
+                      <circle cx="30" cy="18.5" r="3" fill="#eab308" />
+                    </g>
+                  </svg>
+                  <div class="reset-done-check">✓</div>
+
+                  <div class="reset-modal__bulbs">
+                    @for ($i = 0; $i < 15; $i++)
+                      <i style="--c: {{ $defaultLights[$i % 5] }};"></i>
+                    @endfor
+                  </div>
+                </div>
+
+                <div class="reset-modal__body">
+                  <h4 id="resetModalTitle">{{ __('Reset colors to default?') }}</h4>
+                  <p>{{ __('The theme color and Christmas lights will go back to the original look for every user.') }}</p>
+
+                  <div class="reset-compare">
+                    <div class="reset-compare__col">
+                      <span class="reset-compare__label">{{ __('Now') }}</span>
+                      <span class="reset-compare__swatch" id="resetNowSwatch"></span>
+                      <span class="reset-compare__bulbs" id="resetNowBulbs"></span>
+                    </div>
+                    <div class="reset-compare__arrow">➜</div>
+                    <div class="reset-compare__col">
+                      <span class="reset-compare__label">{{ __('After reset') }}</span>
+                      <span class="reset-compare__swatch" style="background: {{ \App\Support\ThemeSettings::DEFAULT_PRIMARY }};"></span>
+                      <span class="reset-compare__bulbs">
+                        @foreach ($defaultLights as $c)<i style="--c: {{ $c }};"></i>@endforeach
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="reset-modal__actions">
+                    <button type="button" class="btn-accent-ghost" data-reset-close>{{ __('Keep my colors') }}</button>
+                    <button type="button" class="btn-accent" id="resetConfirmBtn">
+                      <span class="reset-confirm-label">🎄 {{ __('Yes, reset') }}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="reset-modal__done">
+                  <h4>{{ __('All fresh again!') }} ✨</h4>
+                  <p>{{ __('The default colors are back for everyone.') }}</p>
+                </div>
+              </div>
+            </div>
+          @endif
         </div>
       </div>
     </div>
@@ -842,6 +1428,157 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   });
+
+  // ─── System Colors: live preview, save, reset ───
+  (function () {
+    var card = document.getElementById('systemColorsCard');
+    if (!card) return;
+
+    var DEFAULT_PRIMARY = '{{ \App\Support\ThemeSettings::DEFAULT_PRIMARY }}';
+    var DEFAULT_LIGHTS = @json(\App\Support\ThemeSettings::LIGHT_PRESETS['classic'][1]);
+    var state = {
+      primary: document.getElementById('themeColorInput').value,
+      lights: Array.prototype.map.call(card.querySelectorAll('.light-color-input'), function (i) { return i.value; }),
+    };
+
+    // Same color math as App\Support\ThemeSettings (PHP) so the preview matches the saved result.
+    function rgb(hex) { hex = hex.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
+    function mix(a, b, w) {
+      var x = rgb(a), y = rgb(b);
+      return '#' + x.map(function (v, i) { return ('0' + Math.round(v * w + y[i] * (1 - w)).toString(16)).slice(-2); }).join('');
+    }
+    function themeCss(p) {
+      if (p.toLowerCase() === DEFAULT_PRIMARY) return '';
+      var c = rgb(p), bg = mix(p, '#ffffff', 0.05);
+      return ':root { --admin-primary: ' + p + '; --admin-primary-light: ' + mix(p, '#ffffff', 0.10) + '; --admin-primary-dark: ' + mix(p, '#000000', 0.80) + '; --admin-bg: ' + bg + '; --grid-line: ' + mix(p, '#ffffff', 0.18) + '; '
+        + '--theme: ' + p + '; --theme-rgb: ' + c.join(', ') + '; --theme-strong: ' + mix(p, '#000000', 0.80) + '; --theme-deep: ' + mix(p, '#000000', 0.45)
+        + '; --theme-bright: ' + mix(p, '#ffffff', 0.85) + '; --theme-light: ' + mix(p, '#ffffff', 0.65) + '; --theme-pale: ' + mix(p, '#ffffff', 0.45)
+        + '; --theme-softer: ' + mix(p, '#ffffff', 0.30) + '; --theme-soft: ' + mix(p, '#ffffff', 0.18) + '; } '
+        + '[data-theme="dark"] { --admin-primary: ' + mix(p, '#ffffff', 0.65) + '; --admin-primary-light: ' + mix(p, '#0f172a', 0.30) + '; --admin-primary-dark: ' + mix(p, '#ffffff', 0.45) + '; --admin-bg: #0f172a; --grid-line: rgba(' + c.join(', ') + ', 0.25); } '
+        + 'html { background: ' + bg + '; } html[data-theme="dark"] { background: #0f172a; }';
+    }
+    function themeShades(p) {
+      return [p, mix(p, '#ffffff', 0.55), mix(p, '#000000', 0.75), mix(p, '#ffffff', 0.30), '#facc15'];
+    }
+
+    function applyPrimary(p) {
+      state.primary = p.toLowerCase();
+      document.getElementById('systemThemeCss').textContent = themeCss(state.primary);
+      document.getElementById('themeColorInput').value = state.primary;
+      document.getElementById('themeColorHex').textContent = state.primary;
+      card.querySelectorAll('.theme-swatch').forEach(function (s) { s.classList.toggle('active', s.dataset.color === state.primary); });
+      card.querySelectorAll('.match-dot').forEach(function (d, i) { d.style.background = themeShades(state.primary)[i]; });
+    }
+
+    function applyLights(colors) {
+      state.lights = colors.map(function (c) { return c.toLowerCase(); });
+      var navLights = document.getElementById('xmLights');
+      card.querySelectorAll('.light-color-input').forEach(function (input, i) {
+        input.value = state.lights[i];
+        var bulb = input.parentNode.querySelector('.bulb-preview');
+        bulb.style.background = state.lights[i];
+        bulb.style.color = state.lights[i];
+        if (navLights) navLights.style.setProperty('--xm-c' + (i + 1), state.lights[i]);
+      });
+      var joined = state.lights.join(',');
+      card.querySelectorAll('.light-preset[data-colors]').forEach(function (b) { b.classList.toggle('active', b.dataset.colors === joined); });
+    }
+
+    card.querySelectorAll('.theme-swatch').forEach(function (s) {
+      s.addEventListener('click', function () { applyPrimary(s.dataset.color); });
+    });
+    document.getElementById('themeColorInput').addEventListener('input', function () { applyPrimary(this.value); });
+
+    card.querySelectorAll('.light-preset[data-colors]').forEach(function (b) {
+      b.addEventListener('click', function () { applyLights(b.dataset.colors.split(',')); });
+    });
+    document.getElementById('lightsMatchTheme').addEventListener('click', function () { applyLights(themeShades(state.primary)); });
+    card.querySelectorAll('.light-color-input').forEach(function (input, i) {
+      input.addEventListener('input', function () {
+        var next = state.lights.slice(); next[i] = this.value; applyLights(next);
+      });
+    });
+
+    function feedback(ok, msg) {
+      var fb = document.getElementById('colorsFeedback');
+      fb.textContent = msg;
+      fb.className = ok ? 'form-success' : 'form-error';
+      setTimeout(function () { fb.classList.add('d-none'); }, 3000);
+    }
+
+    function send(body) {
+      body.append('_method', 'PUT');
+      return fetch('{{ route('admin.settings.colors') }}', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
+        body: body,
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          var ok = res.ok && res.data.success;
+          feedback(ok, res.data.message || '{{ __("Could not save colors") }}');
+          return ok;
+        })
+        .catch(function () { feedback(false, '{{ __("Could not save colors") }}'); return false; });
+    }
+
+    document.getElementById('saveSystemColors').addEventListener('click', function () {
+      var body = new FormData();
+      body.append('primary', state.primary);
+      state.lights.forEach(function (c) { body.append('lights[]', c); });
+      send(body);
+    });
+
+    // Reset popup
+    var modal = document.getElementById('resetColorsModal');
+    var confirmBtn = document.getElementById('resetConfirmBtn');
+    var confirmLabel = confirmBtn.innerHTML;
+    var lastFocus = null;
+    document.body.appendChild(modal); // escape the tab/card stacking context
+
+    function openReset() {
+      document.getElementById('resetNowSwatch').style.background = state.primary;
+      document.getElementById('resetNowBulbs').innerHTML = state.lights.map(function (c) {
+        return '<i style="--c:' + c + '"></i>';
+      }).join('');
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      requestAnimationFrame(function () { modal.classList.add('is-open'); });
+      confirmBtn.focus();
+    }
+
+    function closeReset() {
+      modal.classList.remove('is-open');
+      setTimeout(function () {
+        modal.hidden = true;
+        modal.classList.remove('is-done');
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = confirmLabel;
+        if (lastFocus) lastFocus.focus();
+      }, 280);
+    }
+
+    document.getElementById('resetSystemColors').addEventListener('click', openReset);
+    modal.querySelectorAll('[data-reset-close]').forEach(function (el) { el.addEventListener('click', closeReset); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeReset();
+    });
+
+    confirmBtn.addEventListener('click', function () {
+      confirmBtn.disabled = true;
+      confirmBtn.innerHTML = '<span class="reset-spinner"></span> {{ __("Resetting…") }}';
+      var body = new FormData();
+      body.append('reset', '1');
+      send(body).then(function (ok) {
+        if (!ok) { closeReset(); return; }
+        applyPrimary(DEFAULT_PRIMARY);
+        applyLights(DEFAULT_LIGHTS);
+        modal.classList.add('is-done');
+        setTimeout(closeReset, 1800);
+      });
+    });
+
+    applyPrimary(state.primary);
+  })();
 
   var initialTheme = localStorage.getItem('admin_theme');
   if (!initialTheme) {

@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var name = typeof c === 'string' ? c : (c.name || 'Unknown');
                 var initials = name.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2) || '?';
                 html += '<div class="d-flex align-items-center gap-3 py-2 px-3 rounded-3 mb-1" style="background: var(--admin-surface); transition: background 0.15s;" onmouseover="this.style.background=\'var(--admin-bg)\'" onmouseout="this.style.background=\'var(--admin-surface)\'">';
-                html += '<span class="d-flex align-items-center justify-content-center rounded-circle fw-bold text-white" style="width: 36px; height: 36px; background: linear-gradient(135deg, #22c55e, #16a34a); font-size: 0.75rem;">' + initials + '</span>';
+                html += '<span class="d-flex align-items-center justify-content-center rounded-circle fw-bold text-white" style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--theme-bright), var(--theme)); font-size: 0.75rem;">' + initials + '</span>';
                 html += '<span class="fw-semibold">' + name + '</span>';
                 html += '</div>';
             });

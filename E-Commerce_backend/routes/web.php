@@ -158,6 +158,8 @@ Route::prefix('admin')
             ->middleware(AdminMiddleware::class);
         Route::put('permissions', [AdminPageController::class, 'updatePermissions'])->name('permissions.update')
             ->middleware(AdminMiddleware::class);
+        Route::put('settings/colors', [AdminPageController::class, 'updateSystemColors'])->name('settings.colors')
+            ->middleware(AdminMiddleware::class);
 
         Route::get('reports', [ReportController::class, 'index'])->name('reports');
         Route::get('reports/purchasing', [ReportController::class, 'purchasing'])->name('reports.purchasing');

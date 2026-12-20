@@ -97,7 +97,7 @@
                                         <span
                                             class="badge bg-info-subtle text-info-emphasis px-3 py-2">{{ $user->orders_count }}</span>
                                     </td>
-                                    <td class="px-4 py-3 text-end fw-bold text-success">
+                                    <td class="px-4 py-3 text-end fw-bold text-theme">
                                         ${{ number_format($user->orders_sum_total_amount ?? 0, 2) }}
                                     </td>
                                     <td class="px-4 py-3 text-end text-muted small">

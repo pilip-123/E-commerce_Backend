@@ -84,12 +84,12 @@
                                         <s class="text-muted small">${{ number_format($product->price, 2) }}</s>
                                         <span class="text-danger">${{ number_format($discountPrice, 2) }}</span>
                                     @else
-                                        <span class="text-success">${{ number_format($product->price, 2) }}</span>
+                                        <span class="text-theme">${{ number_format($product->price, 2) }}</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">
                                     @if ($product->stock > 0)
-                                        <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">{{ $product->stock }} {{ __('in stock') }}</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis status-ok px-3 py-2">{{ $product->stock }} {{ __('in stock') }}</span>
                                     @else
                                         <span class="badge bg-danger-subtle text-danger-emphasis px-3 py-2">{{ __('Out of stock') }}</span>
                                     @endif

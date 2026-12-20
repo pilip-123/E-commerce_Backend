@@ -77,7 +77,7 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     @if ($promotion->start_date <= now() && $promotion->end_date >= now())
-                                        <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">{{ __('Active') }}</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis status-ok px-3 py-2">{{ __('Active') }}</span>
                                     @else
                                         <span class="badge bg-danger-subtle text-danger-emphasis px-3 py-2">{{ __('Inactive') }}</span>
                                     @endif

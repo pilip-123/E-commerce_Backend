@@ -58,7 +58,7 @@
 
         <div class="d-flex justify-content-end mt-4 mb-5">
             <button type="submit" class="btn text-white fw-semibold px-5 py-2 rounded-3" id="saveBtn"
-                style="background: var(--admin-primary);">
+                style="background: var(--theme);">
                 <i class="bi bi-check-lg me-1"></i> {{ __('Save Permissions') }}
             </button>
         </div>

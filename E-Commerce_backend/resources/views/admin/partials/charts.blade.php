@@ -154,12 +154,12 @@ window.AppCharts = (function () {
     // ── Line / area chart ─────────────────────────────────────────────
     function line(el, opts) {
         var labels = opts.labels || [], series = (opts.series || []).map(function (s, k) {
-            return { name: s.name || ('Series ' + (k + 1)), values: num(s.values), color: s.color || '#10b981', format: s.format || opts.format, axis: s.axis === 'right' ? 'right' : 'left', dashed: !!s.dashed };
+            return { name: s.name || ('Series ' + (k + 1)), values: num(s.values), color: s.color || themeColor('--theme-bright'), format: s.format || opts.format, axis: s.axis === 'right' ? 'right' : 'left', dashed: !!s.dashed };
         });
         var id = 'ac' + (++uid);
         return mount(el, opts, function (svg, W, H, animate) {
             var n = labels.length, left = series.filter(function (s) { return s.axis === 'left'; }), right = series.filter(function (s) { return s.axis === 'right'; });
-            var main = series[0] || { values: [], color: '#10b981' };
+            var main = series[0] || { values: [], color: themeColor('--theme-bright') };
             var L = 52, R = right.length ? 40 : 14, T = 28, B = 26, pw = W - L - R, ph = H - T - B;
             var scL = scale([].concat.apply([], left.map(function (s) { return s.values; })));
             var scR = right.length ? scale([].concat.apply([], right.map(function (s) { return s.values; }))) : null;
@@ -221,7 +221,7 @@ window.AppCharts = (function () {
     // ── Bar chart (grouped bars + optional overlay line) ──────────────
     function bars(el, opts) {
         var labels = opts.labels || [], series = (opts.series || []).map(function (s, k) {
-            return { name: s.name || ('Series ' + (k + 1)), values: num(s.values), color: s.color || '#10b981', format: s.format || opts.format };
+            return { name: s.name || ('Series ' + (k + 1)), values: num(s.values), color: s.color || themeColor('--theme-bright'), format: s.format || opts.format };
         });
         var ov = opts.line ? { name: opts.line.name || 'Line', values: num(opts.line.values), color: opts.line.color || '#7c3aed', format: opts.line.format || opts.format } : null;
         var id = 'ac' + (++uid);
@@ -234,7 +234,7 @@ window.AppCharts = (function () {
             var ys = function (v) { return T + ph - (v - sc.min) / sc.range * ph; }, zero = ys(0);
             var html = '<defs>' + series.map(function (s, k) {
                 return '<linearGradient id="' + id + 'b' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + lighten(s.color, .35) + '"/><stop offset="100%" stop-color="' + s.color + '"/></linearGradient>';
-            }).join('') + '<filter id="' + id + 'g" x="-50%" y="-30%" width="200%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="' + (series[0] ? series[0].color : '#10b981') + '" flood-opacity=".35"/></filter></defs>';
+            }).join('') + '<filter id="' + id + 'g" x="-50%" y="-30%" width="200%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="' + (series[0] ? series[0].color : themeColor('--theme-bright')) + '" flood-opacity=".35"/></filter></defs>';
             html += axes({ W: W, H: H, L: L, R: R, T: T, B: B, sc: sc, format: series[0] ? series[0].format : opts.format });
             html += '<rect class="ac-band" x="0" y="' + (T - 6) + '" width="' + (slot * .9) + '" height="' + (ph + 6) + '" rx="8" fill="var(--admin-text-muted)"/>';
             var single = m === 1 && opts.highlightMax !== false, maxIdx = single ? series[0].values.indexOf(Math.max.apply(null, series[0].values)) : -1;

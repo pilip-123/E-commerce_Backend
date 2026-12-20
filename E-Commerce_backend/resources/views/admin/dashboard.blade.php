@@ -5,11 +5,11 @@
 @push('styles')
 <style>
     html[data-theme="light"] .dashboard-date {
-        color: #dc3545;
+        color: var(--theme);
     }
 
     html[data-theme="dark"] .dashboard-date {
-        color: #ecfdf5;
+        color: color-mix(in srgb, var(--admin-primary) 15%, #fff);
     }
 
     /* ── Live summary chart ── */
@@ -20,11 +20,11 @@
     .live-pill.is-offline .live-dot { background:#ef4444; animation:none; }
     @keyframes live-ping { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.55); } 80%,100% { box-shadow:0 0 0 7px rgba(34,197,94,0); } }
     .live-range .btn { font-size:12px; font-weight:650; color:var(--admin-text-muted); border-color:var(--admin-border); }
-    .live-range .btn.active { color:#fff; background:#4f46e5; border-color:#4f46e5; }
+    .live-range .btn.active { color:#fff; background:var(--theme); border-color:var(--theme); }
     .live-legend { font-size:12.5px; color:var(--admin-text-muted); }
     .live-legend b { color:var(--admin-text); font-variant-numeric:tabular-nums; }
     .live-legend .swatch { display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:3px; vertical-align:-1px; }
-    .live-new { padding:3px 10px; border-radius:99px; font-size:11.5px; font-weight:700; color:#fff; background:linear-gradient(90deg,#6366f1,#8b5cf6); box-shadow:0 6px 16px rgba(99,102,241,.35); animation:live-pop .35s cubic-bezier(.2,.9,.3,1.4); }
+    .live-new { padding:3px 10px; border-radius:99px; font-size:11.5px; font-weight:700; color:#fff; background:linear-gradient(90deg,var(--theme-bright),var(--theme-strong)); box-shadow:0 6px 16px rgba(var(--theme-rgb),.35); animation:live-pop .35s cubic-bezier(.2,.9,.3,1.4); }
     @keyframes live-pop { from { transform:scale(.6); opacity:0; } to { transform:scale(1); opacity:1; } }
     .live-chart { position:relative; min-height:240px; }
     .live-chart svg { display:block; width:100%; height:240px; overflow:visible; }
@@ -59,7 +59,7 @@
             <div class="d-flex align-items-center gap-2 flex-wrap">
                 <a href="{{ route('admin.products.create') }}"
                     class="btn btn-sm d-flex align-items-center gap-2 fw-semibold text-white border-0"
-                    style="background: #4f46e5;">
+                    style="background: var(--theme);">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
                         viewBox="0 0 24 24">
                         <path d="M12 5v14M5 12h14" />
@@ -78,7 +78,7 @@
                         <input type="text" name="search" class="form-control border-0 bg-light"
                             placeholder="{{ __('Search products...') }}" style="font-size: 13px;" value="{{ request('search') }}">
                         <button type="submit" class="btn btn-sm fw-semibold text-white border-0"
-                            style="background: #4f46e5;">
+                            style="background: var(--theme);">
                             <i class="bi bi-search"></i>
                         </button>
                     </div>
@@ -129,7 +129,7 @@
                     </ul>
                 </div> --}}
                 <div class="d-flex align-items-center gap-2 ms-2">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=4f46e5&color=fff&size=40"
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background={{ ltrim(\App\Support\ThemeSettings::primary(), '#') }}&color=fff&size=40"
                         alt="avatar" class="rounded-circle" width="32" height="32">
                     <span class="fw-semibold small d-none d-md-inline">{{ auth()->user()->name }}</span>
                 </div>
@@ -147,7 +147,7 @@
                     <button type="button" class="btn btn-outline-secondary period-btn" data-period="day">{{ __('Day') }}</button>
                     <button type="button" class="btn btn-outline-secondary period-btn" data-period="week">{{ __('Week') }}</button>
                     <button type="button" class="btn period-btn active" data-period="month"
-                        style="background: #4f46e5; color: #fff; border-color: #4f46e5;">{{ __('Month') }}</button>
+                        style="background: var(--theme); color: #fff; border-color: var(--theme);">{{ __('Month') }}</button>
                     <button type="button" class="btn btn-outline-secondary period-btn" data-period="annual">{{ __('Annual') }}</button>
                 </div>
                 <div class="d-flex align-items-center gap-1 border rounded-2 px-2 py-1">
@@ -265,7 +265,7 @@
                             </div>
                         </div>
                         <div class="live-legend d-flex flex-wrap align-items-center gap-3 mb-2">
-                            <span><i class="swatch" style="background:#6366f1"></i>{{ __('Revenue') }} <b id="liveRevenueTotal">—</b> <span class="app-kpi-chip" id="liveRevenueChip">—</span></span>
+                            <span><i class="swatch" style="background:var(--theme-bright)"></i>{{ __('Revenue') }} <b id="liveRevenueTotal">—</b> <span class="app-kpi-chip" id="liveRevenueChip">—</span></span>
                             <span><i class="swatch" style="background:#22d3ee"></i>{{ __('Orders') }} <b id="liveOrdersTotal">—</b> <span class="app-kpi-chip" id="liveOrdersChip">—</span></span>
                             <span class="ms-auto live-new d-none" id="liveNew"></span>
                         </div>
@@ -285,7 +285,7 @@
                             @forelse ($recentOrders as $order)
                                 <div class="d-flex align-items-center gap-3 py-3 border-bottom">
                                     <div class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold flex-shrink-0"
-                                        style="width: 38px; height: 38px; font-size: 15px; background: #4f46e5;">
+                                        style="width: 38px; height: 38px; font-size: 15px; background: var(--theme);">
                                         {{ strtoupper(substr($order->user->name ?? 'C', 0, 1)) }}
                                     </div>
                                     <div class="flex-grow-1 min-w-0">
@@ -365,7 +365,7 @@
                                     <div class="text-end flex-shrink-0">
                                         <p class="fw-bold mb-0" style="font-size: 14px;">
                                             ${{ number_format($product->price, 2) }}</p>
-                                        <p class="mb-0" style="font-size: 11px; color: #1d63d4; font-weight: 600;">{{ __('Sales') }}
+                                        <p class="mb-0" style="font-size: 11px; color: var(--admin-primary); font-weight: 600;">{{ __('Sales') }}
                                         </p>
                                     </div>
                                 </div>
@@ -387,7 +387,7 @@
                         <div class="d-flex align-items-end gap-2" style="height: 160px;" id="purchaseChartBars">
                             @foreach ($purchaseChartTotals as $i => $total)
                                 <div class="flex-grow-1 d-flex flex-column align-items-center justify-content-end h-100" style="min-width: 0;">
-                                    <div style="width: 100%; max-width: 42px; height: {{ $total > 0 ? max(($total / $maxPurchase) * 100, 2) : 2 }}%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #34d399, #059669); transition: height .3s ease;"></div>
+                                    <div style="width: 100%; max-width: 42px; height: {{ $total > 0 ? max(($total / $maxPurchase) * 100, 2) : 2 }}%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--theme-light), var(--theme)); transition: height .3s ease;"></div>
                                 </div>
                             @endforeach
                         </div>
@@ -412,7 +412,7 @@
                             @forelse ($recentPurchases as $po)
                                 <div class="d-flex align-items-center gap-3 py-3 border-bottom">
                                     <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold flex-shrink-0"
-                                        style="width: 38px; height: 38px; font-size: 11px; background: #4f46e5;">
+                                        style="width: 38px; height: 38px; font-size: 11px; background: var(--theme);">
                                         {{ strtoupper(substr($po->supplier->name ?? 'S', 0, 2)) }}
                                     </div>
                                     <div class="flex-grow-1 min-w-0">
@@ -461,9 +461,9 @@
                         b.style.borderColor = '';
                     });
                     this.classList.add('active');
-                    this.style.background = '#4f46e5';
+                    this.style.background = 'var(--theme)';
                     this.style.color = '#fff';
-                    this.style.borderColor = '#4f46e5';
+                    this.style.borderColor = 'var(--theme)';
 
                     activePeriod = this.getAttribute('data-period');
                     fetchDashboardData(activePeriod);
@@ -479,7 +479,7 @@
                 for (var i = 0; i < totals.length; i++) {
                     var h = totals[i] > 0 ? Math.max((totals[i] / maxVal) * 100, 2) : 2;
                     bars += '<div class="flex-grow-1 d-flex flex-column align-items-center justify-content-end h-100" style="min-width: 0;">' +
-                        '<div style="width: 100%; max-width: 42px; height: ' + h + '%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #34d399, #059669); transition: height .3s ease;"></div>' +
+                        '<div style="width: 100%; max-width: 42px; height: ' + h + '%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--theme-light), var(--theme)); transition: height .3s ease;"></div>' +
                         '</div>';
                 }
                 barsEl.innerHTML = bars;
@@ -607,10 +607,10 @@
                 var yRev = function (v) { return top + ph - v / maxRev * ph; };
                 var yOrd = function (v) { return top + ph - v / maxOrd * ph; };
                 var barW = Math.max(3, Math.min(18, step * .5));
-                var html = '<defs><linearGradient id="liveArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity=".35"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient>'
+                var html = '<defs><linearGradient id="liveArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + themeColor('--theme-bright') + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + themeColor('--theme-bright') + '" stop-opacity="0"/></linearGradient>'
                     + '<linearGradient id="liveBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient>'
-                    + '<linearGradient id="liveStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>'
-                    + '<filter id="liveGlow" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6366f1" flood-opacity=".35"/></filter></defs>';
+                    + '<linearGradient id="liveStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + themeColor('--theme-light') + '"/><stop offset="100%" stop-color="' + themeColor('--theme-strong') + '"/></linearGradient>'
+                    + '<filter id="liveGlow" x="-20%" y="-50%" width="140%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="' + themeColor('--theme-bright') + '" flood-opacity=".35"/></filter></defs>';
                 for (var t = 0; t <= 4; t++) {
                     var gy = top + ph - ph * t / 4;
                     html += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="var(--admin-border)" ' + (t ? 'stroke-dasharray="2 5"' : '') + '/>'
@@ -633,21 +633,21 @@
                 if (d.revenue[peak] > 0) {
                     var px = pts[peak][0], py = pts[peak][1], label = T.peak + ' ' + shortMoney(d.revenue[peak]), lw = label.length * 6 + 16;
                     var lx = Math.min(Math.max(px - lw / 2, L), W - R - lw);
-                    html += '<circle cx="' + px + '" cy="' + py + '" r="4.5" fill="#7c3aed" stroke="var(--admin-surface)" stroke-width="2"/>'
-                        + '<rect x="' + lx + '" y="' + Math.max(0, py - 28) + '" width="' + lw + '" height="18" rx="9" fill="#7c3aed"/>'
+                    html += '<circle cx="' + px + '" cy="' + py + '" r="4.5" fill="' + themeColor('--theme-strong') + '" stroke="var(--admin-surface)" stroke-width="2"/>'
+                        + '<rect x="' + lx + '" y="' + Math.max(0, py - 28) + '" width="' + lw + '" height="18" rx="9" fill="' + themeColor('--theme-strong') + '"/>'
                         + '<text x="' + (lx + lw / 2) + '" y="' + (Math.max(0, py - 28) + 12.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">' + escapeHtml(label) + '</text>';
                 }
                 // "now" pulse on the latest bucket
                 var last = pts[n - 1];
-                html += '<circle class="live-now" cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="#6366f1"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="4" fill="var(--admin-surface)" stroke="#6366f1" stroke-width="2.5"/>';
+                html += '<circle class="live-now" cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="' + themeColor('--theme-bright') + '"/><circle cx="' + last[0] + '" cy="' + last[1] + '" r="4" fill="var(--admin-surface)" stroke="' + themeColor('--theme-bright') + '" stroke-width="2.5"/>';
                 // x labels (thinned)
                 var every = Math.ceil(n / Math.max(4, Math.floor(pw / 70)));
                 d.labels.forEach(function (lab, i) {
                     if (i !== n - 1 && (i % every || n - 1 - i < every * .7)) return; // keep room for the "Now" label
-                    html += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" ' + (i === n - 1 ? 'font-weight="700" fill="#6366f1">' + escapeHtml(T.now) : 'fill="var(--admin-text-muted)">' + escapeHtml(lab)) + '</text>';
+                    html += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" ' + (i === n - 1 ? 'font-weight="700" fill="' + themeColor('--theme-bright') + '">' + escapeHtml(T.now) : 'fill="var(--admin-text-muted)">' + escapeHtml(lab)) + '</text>';
                 });
-                html += '<line class="live-cross" id="liveCross" x1="0" x2="0" y1="' + top + '" y2="' + (top + ph) + '" stroke="#6366f1" stroke-width="1" stroke-dasharray="3 3"/>'
-                    + '<circle class="live-hover-dot" id="liveHoverDot" r="5.5" fill="#6366f1" stroke="var(--admin-surface)" stroke-width="2.5"/>';
+                html += '<line class="live-cross" id="liveCross" x1="0" x2="0" y1="' + top + '" y2="' + (top + ph) + '" stroke="' + themeColor('--theme-bright') + '" stroke-width="1" stroke-dasharray="3 3"/>'
+                    + '<circle class="live-hover-dot" id="liveHoverDot" r="5.5" fill="' + themeColor('--theme-bright') + '" stroke="var(--admin-surface)" stroke-width="2.5"/>';
                 svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
                 svg.innerHTML = html;
                 svg._live = { L: L, step: step, n: n, pts: pts };
@@ -668,7 +668,7 @@
                     wrap.classList.add('is-hovering');
                     var orders = d.orders[i], revenue = d.revenue[i];
                     tip.innerHTML = '<div class="tt-title">' + escapeHtml(d.labels[i]) + '</div>'
-                        + '<div class="tt-row"><span><i style="background:#6366f1"></i>' + T.revenue + '</span><b>' + fmtMoney(revenue) + '</b></div>'
+                        + '<div class="tt-row"><span><i style="background:var(--theme-bright)"></i>' + T.revenue + '</span><b>' + fmtMoney(revenue) + '</b></div>'
                         + '<div class="tt-row"><span><i style="background:#22d3ee"></i>' + T.orders + '</span><b>' + orders + '</b></div>'
                         + '<div class="tt-foot tt-row"><span>' + T.avg + '</span><b>' + fmtMoney(orders ? revenue / orders : 0) + '</b></div>';
                     tip.style.display = 'block';

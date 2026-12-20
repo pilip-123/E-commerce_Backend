@@ -117,7 +117,7 @@
                                     'pending' => 'bg-warning-subtle text-warning-emphasis',
                                     'processing' => 'bg-info-subtle text-info-emphasis',
                                     'shipped' => 'bg-primary-subtle text-primary-emphasis',
-                                    'delivered' => 'bg-success-subtle text-success-emphasis',
+                                    'delivered' => 'bg-success-subtle text-success-emphasis status-ok',
                                     'cancelled' => 'bg-danger-subtle text-danger-emphasis',
                                     default => 'bg-secondary-subtle text-secondary-emphasis',
                                 };
@@ -178,7 +178,7 @@
                                         </div>
                                     @endif
                                 </td>
-                                <td class="px-4 py-3 fw-bold text-success">${{ number_format($order->total_amount, 2) }}</td>
+                                <td class="px-4 py-3 fw-bold text-theme">${{ number_format($order->total_amount, 2) }}</td>
                                 <td class="px-4 py-3">
                                     <span class="badge {{ $badgeClass }} px-3 py-2 d-inline-flex align-items-center gap-1 rounded-pill">
                                         <i class="bi {{ $badgeIcon }}"></i>
